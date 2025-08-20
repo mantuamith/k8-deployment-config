@@ -18,7 +18,7 @@ spec:
         ports:
         - containerPort: 8084
         env:
-        - name: MONGODB_URI
+        - name: SPRING_DATASOURCE_URL_MONGODB
           valueFrom:
             secretKeyRef:
               name: mongodb-secret
