@@ -4,16 +4,16 @@ metadata:
   name: gateway-ingress
   annotations:
     nginx.ingress.kubernetes.io/use-regex: "true"
-    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+#    nginx.ingress.kubernetes.io/ssl-redirect: "true"
 #    nginx.ingress.kubernetes.io/rewrite-target: /$2
     nginx.ingress.kubernetes.io/backend-protocol: "HTTP"
 spec:
   ingressClassName: nginx
-  tls:
-  - hosts:
-    - api.algoframe.local
-    - fat.algoframe.in
-    secretName: algoframe-tls
+#  tls:
+#  - hosts:
+#    - api.algoframe.local
+#    - fat.algoframe.in
+#    secretName: algoframe-tls
   rules:
   - host: api.algoframe.local
     http:

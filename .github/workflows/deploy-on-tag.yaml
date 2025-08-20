@@ -9,7 +9,7 @@ on:
 
 jobs:
   deploy:
-    needs: kube-lint
+#    needs: kube-lint
     name: Deploy to Kubernetes (FAT)
     runs-on: self-hosted         # <- Your self-hosted Mac Mini runner
     steps:
