@@ -27,7 +27,7 @@ jobs:
 
       - name: Apply Kubernetes Manifests
         run: |
-          kubectl apply -k overlay/local
+          kubectl apply -k overlays/local
         working-directory: ${{ github.workspace }}
 
       - name: Tag Info
