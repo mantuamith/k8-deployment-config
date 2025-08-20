@@ -21,9 +21,9 @@ jobs:
             kubectl delete secret postgres-secret --ignore-not-found
             
             kubectl create secret generic postgres-secret \
-              --from-literal=POSTGRES_DB=${{ secrets.DB }} \
-              --from-literal=POSTGRES_USER=${{ secrets.DB_USERNAME }} \
-              --from-literal=POSTGRES_PASSWORD=${{ secrets.DB_PASSWORD }}
+              --from-literal=POSTGRES_DB=${{ secrets.ALGOFRAME_DATABASE_NAME }} \
+              --from-literal=POSTGRES_USER=${{ secrets.ALGOFRAME_DATABASE_USER }} \
+              --from-literal=POSTGRES_PASSWORD=${{ secrets.ALGOFRAME_DATABASE_PASSWORD }}
 
       - name: Apply Kubernetes Manifests
         run: |

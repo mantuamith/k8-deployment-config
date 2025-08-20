@@ -15,7 +15,6 @@ spec:
       containers:
       - name: meeting-service
         image: ghcr.io/algoframe-private-limited/meeting-service:latest
-        imagePullPolicy: Never
         ports:
         - containerPort: 8085
         env:

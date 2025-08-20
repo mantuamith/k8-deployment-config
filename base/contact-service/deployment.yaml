@@ -15,7 +15,6 @@ spec:
       containers:
       - name: contact-service
         image: ghcr.io/algoframe-private-limited/contact-service:latest
-        imagePullPolicy: Never
         ports:
         - containerPort: 8086
         env:

@@ -15,7 +15,6 @@ spec:
       containers:
       - name: chat-service
         image: algoframe/chat-service:latest
-        imagePullPolicy: Never
         ports:
         - containerPort: 8084
 
