@@ -1,0 +1,34 @@
+# .gitHub/workflows/deploy-on-tag.yaml
+
+name: Deploy on FAT On Git Tag
+
+on:
+  push:
+    tags:
+      - 'v*'           # Triggers on tags like v1.0.0, v2.3.4
+
+jobs:
+  deploy:
+    needs: kube-lint
+    name: Deploy to Kubernetes (FAT)
+    runs-on: self-hosted         # <- Your self-hosted Mac Mini runner
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Create Kubernetes Secret
+        run: |
+            kubectl delete secret db-secret --ignore-not-found
+            
+            kubectl create secret generic postgres-secret \
+              --from-literal=POSTGRES_DB=${{ secrets.DB }} \
+              --from-literal=POSTGRES_USER=${{ secrets.DB_USERNAME }} \
+              --from-literal=POSTGRES_PASSWORD=${{ secrets.DB_PASSWORD }}
+
+      - name: Apply Kubernetes Manifests
+        run: |
+          kubectl apply -k overlay/local
+
+      - name: Tag Info
+        run: |
+            echo "Deploying tag: ${{ github.ref }}"
