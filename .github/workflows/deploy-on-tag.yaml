@@ -18,7 +18,7 @@ jobs:
 
       - name: Create Kubernetes Secret
         run: |
-            kubectl delete secret db-secret --ignore-not-found
+            kubectl delete secret postgres-secret --ignore-not-found
             
             kubectl create secret generic postgres-secret \
               --from-literal=POSTGRES_DB=${{ secrets.DB }} \
@@ -28,6 +28,7 @@ jobs:
       - name: Apply Kubernetes Manifests
         run: |
           kubectl apply -k overlay/local
+        working-directory: ${{ github.workspace }}
 
       - name: Tag Info
         run: |
