@@ -14,7 +14,15 @@ spec:
     spec:
       containers:
       - name: chat-service
-        image: algoframe/chat-service:latest
+        image: ghcr.io/algoframe-private-limited/chat-service:latest
         ports:
         - containerPort: 8084
+        env:
+        - name: MONGODB_URI
+          valueFrom:
+            secretKeyRef:
+              name: mongodb-secret
+              key: MONGODB_URI
+      imagePullSecrets:
+        - name: ghcr-secret
 
