@@ -27,7 +27,7 @@ jobs:
               --from-literal=POSTGRES_PASSWORD=${{ secrets.ALGOFRAME_DATABASE_PASSWORD }}
           
             kubectl create secret generic mongodb-secret \
-              --from-literal=MONGODB_URI="mongodb://${{ secrets.ALGOFRAME_MONGODB_USERNAME }}:${{ secrets.ALGOFRAME_MONGODB_PASSWORD }}@mongodb:27017/${{ secrets.ALGOFRAME_CHAT_DATABASE_NAME }}" \
+              --from-literal=MONGODB_URI="mongodb://${{ secrets.ALGOFRAME_MONGODB_USERNAME }}:${{ secrets.ALGOFRAME_MONGODB_PASSWORD }}@mongodb:27017/${{ secrets.ALGOFRAME_CHAT_DATABASE_NAME }}?authSource=admin" \
               --from-literal=MONGO_INITDB_ROOT_USERNAME=${{ secrets.ALGOFRAME_MONGODB_USERNAME }} \
               --from-literal=MONGO_INITDB_ROOT_PASSWORD=${{ secrets.ALGOFRAME_MONGODB_PASSWORD }}
       - name: Apply Kubernetes Manifests
