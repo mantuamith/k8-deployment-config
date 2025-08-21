@@ -30,9 +30,16 @@ spec:
             secretKeyRef:
               name: postgres-secret
               key: POSTGRES_PASSWORD
+        - name: SPRING_JWT_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: jwt-secret
+              key: SPRING_JWT_SECRET
         envFrom:
         - secretRef:
             name: postgres-secret
+        - secretRef:
+            name: jwt-secret
 
       imagePullSecrets:
         - name: ghcr-secret
