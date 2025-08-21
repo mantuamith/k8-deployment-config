@@ -32,8 +32,9 @@ jobs:
               --from-literal=MONGO_INITDB_ROOT_USERNAME=${{ secrets.ALGOFRAME_MONGODB_USERNAME }} \
               --from-literal=MONGO_INITDB_ROOT_PASSWORD=${{ secrets.ALGOFRAME_MONGODB_PASSWORD }}
           
-          kubectl create secret generic jwt-secret \
-                    --from-literal=SPRING_JWT_SECRET=${{ secrets.ALGOFRAME_JWT_SECRET }} \
+            kubectl create secret generic jwt-secret \
+              --from-literal=SPRING_JWT_SECRET=${{ secrets.ALGOFRAME_JWT_SECRET }}
+
       - name: Apply Kubernetes Manifests
         run: |
           kubectl apply -k overlays/local
