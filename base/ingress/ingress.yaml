@@ -53,6 +53,13 @@ spec:
             name: meeting-service
             port:
               number: 8085
+      - path: /chat-ws(/|$)(.*)
+        pathType: ImplementationSpecific
+        backend:
+          service:
+            name: chat-service
+            port:
+              number: 8084
   - host: fat.algoframe.in
     http:
       paths:
@@ -91,3 +98,10 @@ spec:
               name: meeting-service
               port:
                 number: 8085
+        - path: /chat-ws(/|$)(.*)
+          pathType: ImplementationSpecific
+          backend:
+            service:
+              name: chat-service
+              port:
+                number: 8084
