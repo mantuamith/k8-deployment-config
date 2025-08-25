@@ -23,6 +23,16 @@ spec:
             secretKeyRef:
               name: mongodb-secret
               key: MONGODB_URI
+        - name: SPRING_JWT_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: jwt-secret
+              key: SPRING_JWT_SECRET
+        envFrom:
+          - secretRef:
+              name: mongodb-secret
+          - secretRef:
+              name: jwt-secret
       imagePullSecrets:
         - name: ghcr-secret
 
