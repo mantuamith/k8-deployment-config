@@ -39,12 +39,12 @@ jobs:
               --from-literal=SPRING_OTP_SECRET=${{ secrets.ALGOFRAME_OTP_SECRET }}
           
             kubectl create secret generic smtp-secret \
-              --from-literal=SPRING_SMTP_HOST=${{ secrets.ALGOFRAME_SMTP_HOST }} \
-              --from-literal=SPRING_SMTP_PORT=${{ secrets.ALGOFRAME_SMTP_PORT }} \
-              --from-literal=SPRING_SMTP_USERNAME=${{ secrets.ALGOFRAME_SMTP_USERNAME }} \
-              --from-literal=SPRING_SMTP_PASSWORD=${{ secrets.ALGOFRAME_SMTP_PASSWORD }} \
-              --from-literal=SPRING_SMTP_FROM_MAIL=${{ secrets.ALGOFRAME_SMTP_FROM_MAIL }} \
-              --from-literal=SPRING_SMTP_FROM_NAME=${{ secrets.ALGOFRAME_SMTP_FROM_NAME }}
+              --from-literal=SPRING_SMTP_HOST="${{ secrets.ALGOFRAME_SMTP_HOST }}" \
+              --from-literal=SPRING_SMTP_PORT="${{ secrets.ALGOFRAME_SMTP_PORT }}" \
+              --from-literal=SPRING_SMTP_USERNAME="${{ secrets.ALGOFRAME_SMTP_USERNAME }}" \
+              --from-literal=SPRING_SMTP_PASSWORD="${{ secrets.ALGOFRAME_SMTP_PASSWORD }}" \
+              --from-literal=SPRING_SMTP_FROM_MAIL="${{ secrets.ALGOFRAME_SMTP_FROM_MAIL }}" \
+              --from-literal=SPRING_SMTP_FROM_NAME="${{ secrets.ALGOFRAME_SMTP_FROM_NAME }}"
 
       - name: Apply Kubernetes Manifests
         run: |
