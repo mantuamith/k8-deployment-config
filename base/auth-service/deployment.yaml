@@ -70,6 +70,11 @@ spec:
             secretKeyRef:
               name: smtp-secret
               key: SPRING_SMTP_FROM_NAME
+        - name: SPRING_MONGODB_URI_AUTHDB
+          valueFrom:
+            secretKeyRef:
+              name: mongodb-secret
+              key: MONGODB_URI_AUTHDB
         envFrom:
         - secretRef:
             name: postgres-secret
@@ -77,6 +82,8 @@ spec:
             name: jwt-secret
         - secretRef:
             name: smtp-secret
+        - secretRef:
+            name: mongodb-secret
 
       imagePullSecrets:
         - name: ghcr-secret
