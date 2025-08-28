@@ -21,6 +21,7 @@ jobs:
             kubectl delete secret postgres-secret --ignore-not-found
             kubectl delete secret mongodb-secret --ignore-not-found
             kubectl delete secret jwt-secret --ignore-not-found
+            kubectl delete secret smtp-secret --ignore-not-found
             
             kubectl create secret generic postgres-secret \
               --from-literal=POSTGRES_DB=${{ secrets.ALGOFRAME_DATABASE_NAME }} \
