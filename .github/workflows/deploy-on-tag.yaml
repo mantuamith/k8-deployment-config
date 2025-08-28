@@ -29,11 +29,21 @@ jobs:
           
             kubectl create secret generic mongodb-secret \
               --from-literal=MONGODB_URI="mongodb://${{ secrets.ALGOFRAME_MONGODB_USERNAME }}:${{ secrets.ALGOFRAME_MONGODB_PASSWORD }}@mongodb:27017/${{ secrets.ALGOFRAME_CHAT_DATABASE_NAME }}?authSource=admin" \
+              --from-literal=MONGODB_URI_AUTHDB="mongodb://${{ secrets.ALGOFRAME_MONGODB_USERNAME }}:${{ secrets.ALGOFRAME_MONGODB_PASSWORD }}@mongodb:27017/${{ secrets.ALGOFRAME_AUTH_DATABASE_NAME }}?authSource=admin" \
               --from-literal=MONGO_INITDB_ROOT_USERNAME=${{ secrets.ALGOFRAME_MONGODB_USERNAME }} \
               --from-literal=MONGO_INITDB_ROOT_PASSWORD=${{ secrets.ALGOFRAME_MONGODB_PASSWORD }}
           
             kubectl create secret generic jwt-secret \
-              --from-literal=SPRING_JWT_SECRET=${{ secrets.ALGOFRAME_JWT_SECRET }}
+              --from-literal=SPRING_JWT_SECRET=${{ secrets.ALGOFRAME_JWT_SECRET }} \
+              --from-literal=SPRING_OTP_SECRET=${{ secrets.ALGOFRAME_OTP_SECRET }}
+          
+            kubectl create secret generic jwt-secret \
+              --from-literal=SPRING_SMTP_HOST=${{ secrets.ALGOFRAME_SMTP_HOST }} \
+              --from-literal=SPRING_SMTP_PORT=${{ secrets.ALGOFRAME_SMTP_PORT }} \
+              --from-literal=SPRING_SMTP_USERNAME=${{ secrets.ALGOFRAME_SMTP_USERNAME }} \
+              --from-literal=SPRING_SMTP_PASSWORD=${{ secrets.ALGOFRAME_SMTP_PASSWORD }} \
+              --from-literal=SPRING_SMTP_FROM_MAIL=${{ secrets.ALGOFRAME_SMTP_FROM_MAIL }} \
+              --from-literal=SPRING_SMTP_FROM_NAME=${{ secrets.ALGOFRAME_SMTP_FROM_NAME }}
 
       - name: Apply Kubernetes Manifests
         run: |
