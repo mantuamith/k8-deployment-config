@@ -15,6 +15,7 @@ spec:
       containers:
       - name: chat-service
         image: ghcr.io/algoframe-private-limited/chat-service:latest
+        imagePullPolicy: Always
         ports:
         - containerPort: 8084
         env:

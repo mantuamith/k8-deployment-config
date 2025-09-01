@@ -3,13 +3,18 @@
 name: Deploy on FAT On Git Tag
 
 on:
-  push:
-    tags:
-      - 'v*'           # Triggers on tags like v1.0.0, v2.3.4
+  repository_dispatch:
+    types: [deploy-latest-image]
+
+  workflow_dispatch:
+    inputs:
+      image_tag:
+        description: 'Docker image tag to deploy (e.g., latest, sha256:...)'
+        required: false
+        default: 'latest'
 
 jobs:
   deploy:
-#    needs: kube-lint
     name: Deploy to Kubernetes (FAT)
     runs-on: self-hosted         # <- Your self-hosted Mac Mini runner
     steps:

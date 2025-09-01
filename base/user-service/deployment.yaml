@@ -15,6 +15,7 @@ spec:
       containers:
       - name: user-service
         image: ghcr.io/algoframe-private-limited/user-service:latest
+        imagePullPolicy: Always
         ports:
         - containerPort: 8082
         env:
