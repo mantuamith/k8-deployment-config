@@ -37,12 +37,12 @@ spec:
             - name: TURN_USERNAME
               valueFrom:
                 secretKeyRef:
-                  name: coturn-secret
+                  name: turn-secret
                   key: TURN_USERNAME
             - name: TURN_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: coturn-secret
+                  name: turn-secret
                   key: TURN_PASSWORD
             - name: EXTERNAL_IP
               valueFrom:
