@@ -8,3 +8,4 @@ resources:
   - ../../base/ingress
 #  - ../../base/redis
   - ../../base/mongodb
+  - ../../base/coturn
