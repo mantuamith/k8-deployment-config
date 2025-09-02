@@ -22,13 +22,17 @@ spec:
             - containerPort: 3478
               name: tcp3478
               protocol: TCP
+          command: [ "/bin/sh" ]
           args:
-            - "--no-cli"
-            - "--log-file=stdout"
-            - "--lt-cred-mech"
-            - "--realm=fat.algoframe.in"
-            - "--user=${TURN_USERNAME}:${TURN_PASSWORD}"
-            - "--external-ip=$(EXTERNAL_IP)"
+              - "-c"
+              - |
+                exec turnserver \
+                  --no-cli \
+                  --log-file=stdout \
+                  --lt-cred-mech \
+                  --realm=fat.algoframe.in \
+                  --user=${TURN_USERNAME}:${TURN_PASSWORD} \
+                  --external-ip=${EXTERNAL_IP}
           env:
             - name: TURN_USERNAME
               valueFrom:
