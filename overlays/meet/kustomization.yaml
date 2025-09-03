@@ -3,4 +3,4 @@ resources:
   - ../../meet/prosody
   - ../../meet/conference-service
 #  - ../../meet/web
-  - ../../meet/ingress
+#  - ../../meet/ingress
