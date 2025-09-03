@@ -4,12 +4,12 @@ metadata:
   name: algomeet-web-config
 data:
   TZ: "Asia/Kolkata"
-  HTTP_PORT: "8080"
-  HTTPS_PORT: "8443"
   ENABLE_LETSENCRYPT: "0"
-  ENABLE_CUSTOM_CERTS: "1"
+  ENABLE_CUSTOM_CERTS: "0"
+  HTTP_PORT: "80"
+  HTTPS_PORT: "443"
+  ENABLE_HTTP_REDIRECT: "1"
   LETSENCRYPT_DOMAIN: "meet.algoframe.local"
   LETSENCRYPT_EMAIL: "info@algoframe.in"
-  LETSENCRYPT_USE_STAGING: "0"
-  ENABLE_HTTP_REDIRECT: "1"
+  PUBLIC_URL: "https://meet.algoframe.local"
   JVB_ADVERTISE_IPS: "meet.algoframe.local,192.168.0.229,192.168.0.24"

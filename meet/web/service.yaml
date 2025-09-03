@@ -7,13 +7,13 @@ metadata:
     component: web
 spec:
   type: ClusterIP
-  ports:
-    - port: 8080
-      targetPort: 8080
-      name: http
-    - port: 8443
-      targetPort: 8443
-      name: https
   selector:
     app: algomeet
     component: web
+  ports:
+    - name: http
+      port: 80          # Service port for HTTP
+      targetPort: 80    # Container HTTP port (optional, usually Jitsi only listens on 443)
+    - name: https
+      port: 443         # Service port for HTTPS
+      targetPort: 443   # Container HTTPS port (Jitsi Web binds 443)

@@ -21,8 +21,8 @@ spec:
         - name: web
           image: ghcr.io/algoframe-private-limited/web:latest
           ports:
-            - containerPort: 8080
-            - containerPort: 8443
+            - containerPort: 80
+            - containerPort: 443
           envFrom:
             - configMapRef:
                 name: algomeet-web-config
@@ -37,9 +37,17 @@ spec:
                 secretKeyRef:
                   name: algomeet-secret
                   key: JICOFO_AUTH_PASSWORD
+            - name: PUBLIC_URL
+              valueFrom:
+                  secretKeyRef:
+                    name: algomeet-secret
+                    key: PUBLIC_URL
+            - name: JVB_ADVERTISE_IPS
+              valueFrom:
+                secretKeyRef:
+                  name: algomeet-secret
+                  key: JVB_ADVERTISE_IPS
           volumeMounts:
-            - name: web-config
-              mountPath: /config
             - name: web-keys
               mountPath: /config/keys
             - name: web-crontabs

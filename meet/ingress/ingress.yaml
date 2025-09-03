@@ -5,7 +5,12 @@ metadata:
   annotations:
     kubernetes.io/ingress.class: "nginx"   # adjust if using a different ingress controller
     nginx.ingress.kubernetes.io/ssl-redirect: "true"
+    nginx.ingress.kubernetes.io/backend-protocol: "HTTPS"
 spec:
+  tls:
+    - hosts:
+        - meet.algoframe.local
+      secretName: algomeet-web-tls
   ingressClassName: nginx
   rules:
     - host: meet.algoframe.local
@@ -17,7 +22,7 @@ spec:
               service:
                 name: algomeet-web
                 port:
-                  number: 8443
+                  number: 443
     - host: meet.algoframe.in
       http:
         paths:

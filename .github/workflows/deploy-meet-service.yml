@@ -1,21 +1,27 @@
 # .gitHub/workflows/deploy-on-tag.yaml
 
-name: Deploy on FAT On Git Tag
+name: Deploy Meet Service Manually
 
 on:
-  repository_dispatch:
-    types: [deploy-latest-image]
-
   workflow_dispatch:
     inputs:
+      environment:
+        description: 'Target environment'
+        required: true
+        default: 'FAT'
+        type: choice
+        options:
+          - FAT
+          - PROD
       image_tag:
         description: 'Docker image tag to deploy (e.g., latest, sha256:...)'
         required: false
         default: 'latest'
 
 jobs:
-  deploy:
+  deploy-fat:
     name: Deploy to Kubernetes (FAT)
+    if: ${{ github.event.inputs.environment == 'FAT' }}
     runs-on: self-hosted         # <- Your self-hosted Mac Mini runner
     steps:
       - name: Checkout Code
@@ -23,42 +29,46 @@ jobs:
 
       - name: Create Kubernetes Secret
         run: |
-          kubectl delete secret postgres-secret --ignore-not-found
-          kubectl delete secret mongodb-secret --ignore-not-found
-          kubectl delete secret jwt-secret --ignore-not-found
-          kubectl delete secret smtp-secret --ignore-not-found
-          kubectl delete secret turn-secret --ignore-not-found
+          kubectl delete secret algomeet-secret --ignore-not-found
           
-          kubectl create secret generic postgres-secret \
-            --from-literal=POSTGRES_DB=${{ secrets.ALGOFRAME_DATABASE_NAME }} \
-            --from-literal=POSTGRES_USER=${{ secrets.ALGOFRAME_DATABASE_USER }} \
-            --from-literal=POSTGRES_PASSWORD=${{ secrets.ALGOFRAME_DATABASE_PASSWORD }}
-          
-          kubectl create secret generic mongodb-secret \
-            --from-literal=MONGODB_URI="mongodb://${{ secrets.ALGOFRAME_MONGODB_USERNAME }}:${{ secrets.ALGOFRAME_MONGODB_PASSWORD }}@mongodb:27017/${{ secrets.ALGOFRAME_CHAT_DATABASE_NAME }}?authSource=admin" \
-            --from-literal=MONGODB_URI_AUTHDB="mongodb://${{ secrets.ALGOFRAME_MONGODB_USERNAME }}:${{ secrets.ALGOFRAME_MONGODB_PASSWORD }}@mongodb:27017/${{ secrets.ALGOFRAME_AUTH_DATABASE_NAME }}?authSource=admin" \
-            --from-literal=MONGO_INITDB_ROOT_USERNAME=${{ secrets.ALGOFRAME_MONGODB_USERNAME }} \
-            --from-literal=MONGO_INITDB_ROOT_PASSWORD=${{ secrets.ALGOFRAME_MONGODB_PASSWORD }}
-          
-          kubectl create secret generic jwt-secret \
-            --from-literal=SPRING_JWT_SECRET=${{ secrets.ALGOFRAME_JWT_SECRET }} \
-            --from-literal=SPRING_OTP_SECRET=${{ secrets.ALGOFRAME_OTP_SECRET }}
-          
-          kubectl create secret generic smtp-secret \
-            --from-literal=SPRING_SMTP_HOST="${{ secrets.ALGOFRAME_SMTP_HOST }}" \
-            --from-literal=SPRING_SMTP_PORT="${{ secrets.ALGOFRAME_SMTP_PORT }}" \
-            --from-literal=SPRING_SMTP_USERNAME="${{ secrets.ALGOFRAME_SMTP_USERNAME }}" \
-            --from-literal=SPRING_SMTP_PASSWORD="${{ secrets.ALGOFRAME_SMTP_PASSWORD }}" \
-            --from-literal=SPRING_SMTP_FROM_MAIL="${{ secrets.ALGOFRAME_SMTP_FROM_MAIL }}" \
-            --from-literal=SPRING_SMTP_FROM_NAME="${{ secrets.ALGOFRAME_SMTP_FROM_NAME }}"
-          
-          kubectl create secret generic turn-secret \
-            --from-literal=TURN_USERNAME="${{ secrets.ALGOFRAME_TURN_USERNAME }}" \
-            --from-literal=TURN_PASSWORD="${{ secrets.ALGOFRAME_TURN_PASSWORD }}"
+          kubectl create secret generic algomeet-secret \
+            --from-literal=JVB_ADVERTISE_IPS=${{ secrets.ALGOFRAME_ADVERTISE_IPS }} \
+            --from-literal=JICOFO_AUTH_PASSWORD=${{ secrets.ALGOFRAME_CONFERENCE_AUTH_PASSWORD }} \
+            --from-literal=JVB_AUTH_PASSWORD=${{ secrets.ALGOFRAME_AUTH_PASSWORD }} \
+            --from-literal=PUBLIC_URL=${{ secrets.ALGOFRAME_MEET_PUBLIC_URL }}
 
       - name: Apply Kubernetes Manifests
         run: |
-          kubectl apply -k overlays/local
+          kubectl apply -k overlays/meet
+          kubectl rollout restart deployment -n default
+        working-directory: ${{ github.workspace }}
+
+      - name: Tag Info
+        run: |
+          echo "Deploying tag: ${{ github.ref }}"
+
+
+  deploy-prod:
+    name: Deploy Meet services to Kubernetes (PROD)
+    if: ${{ github.event.inputs.environment == 'PROD' }}
+    runs-on: prod-self-hosted         # <- Your self-hosted Mac Mini runner
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Create Kubernetes Secret
+        run: |
+          kubectl delete secret algomeet-secret --ignore-not-found
+
+          kubectl create secret generic algomeet-secret \
+            --from-literal=JVB_ADVERTISE_IPS=${{ secrets.ALGOFRAME_ADVERTISE_IPS }} \
+            --from-literal=JICOFO_AUTH_PASSWORD=${{ secrets.ALGOFRAME_CONFERENCE_AUTH_PASSWORD }} \
+            --from-literal=JVB_AUTH_PASSWORD=${{ secrets.ALGOFRAME_AUTH_PASSWORD }} \
+            --from-literal=PUBLIC_URL=${{ secrets.ALGOFRAME_MEET_PUBLIC_URL }}
+
+      - name: Apply Kubernetes Manifests
+        run: |
+          kubectl apply -k overlays/meet
           kubectl rollout restart deployment -n default
         working-directory: ${{ github.workspace }}
 
