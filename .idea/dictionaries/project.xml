@@ -2,8 +2,15 @@
   <dictionary name="project">
     <words>
       <w>algoframe</w>
+      <w>algomeet</w>
       <w>authdb</w>
+      <w>colibri</w>
+      <w>crontabs</w>
+      <w>fatmeet</w>
       <w>ghcr</w>
+      <w>jicofo</w>
+      <w>letsencrypt</w>
+      <w>loadtest</w>
       <w>turnserver</w>
     </words>
   </dictionary>
