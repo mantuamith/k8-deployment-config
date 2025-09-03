@@ -19,10 +19,10 @@ on:
         default: 'latest'
 
 jobs:
-  deploy-fat:
+  deploy:
     name: Deploy to Kubernetes (FAT)
-    if: ${{ github.event.inputs.environment == 'FAT' }}
-    runs-on: self-hosted         # <- Your self-hosted Mac Mini runner
+    runs-on: ${{ github.event.inputs.environment == 'PROD' && 'prod-self-hosted' || 'self-hosted' }}
+    environment: ${{ github.event.inputs.environment }}
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
@@ -40,38 +40,9 @@ jobs:
       - name: Apply Kubernetes Manifests
         run: |
           kubectl apply -k overlays/meet
-          kubectl rollout restart deployment -n default
         working-directory: ${{ github.workspace }}
 
       - name: Tag Info
         run: |
           echo "Deploying tag: ${{ github.ref }}"
 
-
-  deploy-prod:
-    name: Deploy Meet services to Kubernetes (PROD)
-    if: ${{ github.event.inputs.environment == 'PROD' }}
-    runs-on: prod-self-hosted         # <- Your self-hosted Mac Mini runner
-    steps:
-      - name: Checkout Code
-        uses: actions/checkout@v4
-
-      - name: Create Kubernetes Secret
-        run: |
-          kubectl delete secret algomeet-secret --ignore-not-found
-
-          kubectl create secret generic algomeet-secret \
-            --from-literal=JVB_ADVERTISE_IPS=${{ secrets.ALGOFRAME_ADVERTISE_IPS }} \
-            --from-literal=JICOFO_AUTH_PASSWORD=${{ secrets.ALGOFRAME_CONFERENCE_AUTH_PASSWORD }} \
-            --from-literal=JVB_AUTH_PASSWORD=${{ secrets.ALGOFRAME_AUTH_PASSWORD }} \
-            --from-literal=PUBLIC_URL=${{ secrets.ALGOFRAME_MEET_PUBLIC_URL }}
-
-      - name: Apply Kubernetes Manifests
-        run: |
-          kubectl apply -k overlays/meet
-          kubectl rollout restart deployment -n default
-        working-directory: ${{ github.workspace }}
-
-      - name: Tag Info
-        run: |
-          echo "Deploying tag: ${{ github.ref }}"
