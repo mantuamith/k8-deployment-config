@@ -2,5 +2,5 @@ resources:
   - ../../meet/video-bridge
   - ../../meet/prosody
   - ../../meet/conference-service
-  - ../../meet/web
+#  - ../../meet/web
   - ../../meet/ingress
