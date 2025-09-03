@@ -57,9 +57,6 @@ spec:
             - name: load-test
               mountPath: /usr/share/algomeet-meet/load-test
       volumes:
-        - name: web-config
-          persistentVolumeClaim:
-            claimName: algomeet-web-config-pvc
         - name: web-keys
           persistentVolumeClaim:
             claimName: algomeet-web-keys-pvc
