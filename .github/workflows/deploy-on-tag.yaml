@@ -32,9 +32,9 @@ jobs:
         # ------------------------------
         # Steps only for PROD environment
         # ------------------------------
-      - name: Configure Kubeconfig
-        if: ${{ github.event.inputs.environment == 'PROD' }}
-        run: echo "KUBECONFIG=/etc/kubernetes/admin.conf" >> $GITHUB_ENV
+#      - name: Configure Kubeconfig
+#        if: ${{ github.event.inputs.environment == 'PROD' }}
+#        run: echo "KUBECONFIG=/etc/kubernetes/admin.conf" >> $GITHUB_ENV
 
       - name: Verify Secrets
         if: ${{ github.event.inputs.environment == 'PROD' }}
