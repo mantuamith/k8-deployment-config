@@ -23,7 +23,7 @@ on:
 
 jobs:
   deploy:
-    name: Deploy to Kubernetes (FAT)
+    name: Deploy to Kubernetes (${{ github.event.inputs.environment == 'PROD' && 'PROD' || 'FAT' }})
     runs-on: ${{ github.event.inputs.environment == 'PROD' && 'self-hosted-prod' || 'self-hosted' }}
     environment: ${{ github.event.inputs.environment }}
     steps:
