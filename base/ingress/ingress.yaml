@@ -9,11 +9,10 @@ metadata:
     nginx.ingress.kubernetes.io/backend-protocol: "HTTP"
 spec:
   ingressClassName: nginx
-#  tls:
-#  - hosts:
-#    - api.algoframe.local
-#    - fat.algoframe.in
-#    secretName: algoframe-tls
+  tls:
+  - hosts:
+    - api.algoframe.local
+    secretName: algoframe-tls
   rules:
   - host: api.algoframe.local
     http:
@@ -68,6 +67,58 @@ spec:
             port:
               number: 8084
   - host: fat.algoframe.in
+    http:
+      paths:
+        - path: /auth(/|$)(.*)
+          pathType: ImplementationSpecific
+          backend:
+            service:
+              name: auth-service
+              port:
+                number: 8081
+        - path: /api/user(/|$)(.*)
+          pathType: ImplementationSpecific
+          backend:
+            service:
+              name: user-service
+              port:
+                number: 8082
+        - path: /api/messages(/|$)(.*)
+          pathType: ImplementationSpecific
+          backend:
+            service:
+              name: chat-service
+              port:
+                number: 8084
+        - path: /api/contacts(/|$)(.*)
+          pathType: ImplementationSpecific
+          backend:
+            service:
+              name: contact-service
+              port:
+                number: 8086
+        - path: /api/meetings(/|$)(.*)
+          pathType: ImplementationSpecific
+          backend:
+            service:
+              name: meeting-service
+              port:
+                number: 8085
+        - path: /chat-ws(/|$)(.*)
+          pathType: ImplementationSpecific
+          backend:
+            service:
+              name: chat-service
+              port:
+                number: 8084
+        - path: /chat-ws-plain(/|$)(.*)
+          pathType: ImplementationSpecific
+          backend:
+            service:
+              name: chat-service
+              port:
+                number: 8084
+  - host: api.algoframe.in
     http:
       paths:
         - path: /auth(/|$)(.*)
