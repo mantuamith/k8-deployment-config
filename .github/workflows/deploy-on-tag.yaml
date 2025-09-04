@@ -29,12 +29,6 @@ jobs:
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
-        # ------------------------------
-        # Steps only for PROD environment
-        # ------------------------------
-#      - name: Configure Kubeconfig
-#        if: ${{ github.event.inputs.environment == 'PROD' }}
-#        run: echo "KUBECONFIG=/etc/kubernetes/admin.conf" >> $GITHUB_ENV
 
       - name: Verify Secrets
         if: ${{ github.event.inputs.environment == 'PROD' }}
@@ -62,7 +56,11 @@ jobs:
             kubectl create secret generic jwt-secret \
               --from-literal=SPRING_JWT_SECRET=${{ secrets.ALGOFRAME_JWT_SECRET }} \
               --from-literal=SPRING_OTP_SECRET=${{ secrets.ALGOFRAME_OTP_SECRET }}
-          
+
+            kubectl create secret generic turn-secret \
+              --from-literal=TURN_USERNAME="${{ secrets.ALGOFRAME_TURN_USERNAME }}" \
+              --from-literal=TURN_PASSWORD="${{ secrets.ALGOFRAME_TURN_PASSWORD }}"
+
             kubectl create secret generic smtp-secret \
               --from-literal=SPRING_SMTP_HOST="${{ secrets.ALGOFRAME_SMTP_HOST }}" \
               --from-literal=SPRING_SMTP_PORT="${{ secrets.ALGOFRAME_SMTP_PORT }}" \
@@ -71,9 +69,6 @@ jobs:
               --from-literal=SPRING_SMTP_FROM_MAIL="${{ secrets.ALGOFRAME_SMTP_FROM_MAIL }}" \
               --from-literal=SPRING_SMTP_FROM_NAME="${{ secrets.ALGOFRAME_SMTP_FROM_NAME }}"
           
-            kubectl create secret generic turn-secret \
-              --from-literal=TURN_USERNAME="${{ secrets.ALGOFRAME_TURN_USERNAME }}" \
-              --from-literal=TURN_PASSWORD="${{ secrets.ALGOFRAME_TURN_PASSWORD }}"
 
       - name: Apply Kubernetes Manifests
         run: |
