@@ -8,6 +8,14 @@ on:
 
   workflow_dispatch:
     inputs:
+      environment:
+        description: 'Target environment'
+        required: true
+        default: 'FAT'
+        type: choice
+        options:
+          - FAT
+          - PROD
       image_tag:
         description: 'Docker image tag to deploy (e.g., latest, sha256:...)'
         required: false
@@ -16,7 +24,8 @@ on:
 jobs:
   deploy:
     name: Deploy to Kubernetes (FAT)
-    runs-on: self-hosted         # <- Your self-hosted Mac Mini runner
+    runs-on: ${{ github.event.inputs.environment == 'PROD' && 'self-hosted-prod' || 'self-hosted' }}
+    environment: ${{ github.event.inputs.environment }}
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4

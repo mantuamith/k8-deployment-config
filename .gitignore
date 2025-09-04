@@ -1,1 +1,3 @@
 /meet/web/build/*
+.env
+test.sh
