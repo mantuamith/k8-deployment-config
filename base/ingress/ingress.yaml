@@ -179,4 +179,4 @@ spec:
                 service:
                   name: compose-app
                   port:
-                    number: 8443
+                    number: 8080
