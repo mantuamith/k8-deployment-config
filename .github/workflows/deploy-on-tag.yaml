@@ -1,6 +1,6 @@
 # .gitHub/workflows/deploy-on-tag.yaml
 
-name: Deploy on FAT On Git Tag
+name: Deploy Backend Services
 
 on:
   repository_dispatch:
@@ -20,6 +20,27 @@ on:
         description: 'Docker image tag to deploy (e.g., latest, sha256:...)'
         required: false
         default: 'latest'
+      deploy:
+        description: "Trigger Kubernetes rollout/restart?"
+        required: true
+        type: choice
+        options:
+          - "false"
+          - "true"
+        default: "false"
+      services:
+        description: "Select which service(s) to restart (only if deploy=true)"
+        type: choice
+        required: false
+        options:
+          - all
+          - auth-service
+          - user-service
+          - contact-service
+          - meeting-service
+          - chat-service
+          - web-app
+        default: ""
 
 jobs:
   deploy:
@@ -68,14 +89,28 @@ jobs:
               --from-literal=SPRING_SMTP_PASSWORD="${{ secrets.ALGOFRAME_SMTP_PASSWORD }}" \
               --from-literal=SPRING_SMTP_FROM_MAIL="${{ secrets.ALGOFRAME_SMTP_FROM_MAIL }}" \
               --from-literal=SPRING_SMTP_FROM_NAME="${{ secrets.ALGOFRAME_SMTP_FROM_NAME }}"
-          
 
       - name: Apply Kubernetes Manifests
         run: |
           kubectl apply -k overlays/local
-          kubectl rollout restart deployment -n default
         working-directory: ${{ github.workspace }}
 
+      - name: Restart Kubernetes Deployment(s)
+#        if: github.event_name == 'workflow_dispatch' && github.event.inputs.deploy == 'true'
+        if: github.event.inputs.deploy == 'true'
+        run: |
+          SERVICES="${{ github.event.inputs.services }}"
+          if [ "$SERVICES" = "all" ]; then
+            echo "Restarting all deployments..."
+            kubectl rollout restart deployment auth-service -n default
+            kubectl rollout restart deployment user-service -n default
+            kubectl rollout restart deployment contact-service -n default
+            kubectl rollout restart deployment meeting-service -n default
+            kubectl rollout restart deployment chat-service -n default
+          else
+            echo "Restarting deployment: $SERVICE"
+            kubectl rollout restart deployment/$SERVICE
+          fi
       - name: Tag Info
         run: |
             echo "Deploying tag: ${{ github.ref }}"
