@@ -170,13 +170,3 @@ spec:
               name: chat-service
               port:
                 number: 8084
-  - host: fatmeet.algoframe.in
-    http:
-        paths:
-            - path: /
-              pathType: Prefix
-              backend:
-                service:
-                  name: compose-app
-                  port:
-                    number: 8089
