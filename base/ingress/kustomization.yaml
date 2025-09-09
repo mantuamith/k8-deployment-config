@@ -1,3 +1,4 @@
 resources:
   - ingress.yaml
   - meet-ingress.yaml
+  - app-ingress.yaml
