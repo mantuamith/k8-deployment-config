@@ -12,6 +12,7 @@
       <w>jicofo</w>
       <w>letsencrypt</w>
       <w>loadtest</w>
+      <w>nextauth</w>
       <w>turnserver</w>
     </words>
   </dictionary>

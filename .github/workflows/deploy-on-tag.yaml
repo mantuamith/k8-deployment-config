@@ -90,6 +90,17 @@ jobs:
               --from-literal=SPRING_SMTP_FROM_MAIL="${{ secrets.ALGOFRAME_SMTP_FROM_MAIL }}" \
               --from-literal=SPRING_SMTP_FROM_NAME="${{ secrets.ALGOFRAME_SMTP_FROM_NAME }}"
 
+            kubectl create secret generic next-secret \
+              --from-literal=NEXTAUTH_URL=${{ secrets.NEXTAUTH_URL }} \
+              --from-literal=NEXT_PUBLIC_MEETING_DOMAIN=${{ secrets.NEXT_PUBLIC_MEETING_DOMAIN }} \
+              --from-literal=NEXT_ALGOMEET_API_BASE_URL=${{ secrets.NEXT_ALGOMEET_API_BASE_URL }} \
+              --from-literal=NEXT_PUBLIC_ALGOMEET_API_BASE_URL=${{ secrets.NEXT_PUBLIC_ALGOMEET_API_BASE_URL }} \
+              --from-literal=NEXT_PUBLIC_STUN_DOMAIN=${{ secrets.NEXT_PUBLIC_STUN_DOMAIN }} \
+              --from-literal=NEXT_PUBLIC_TURN_DOMAIN=${{ secrets.NEXT_PUBLIC_TURN_DOMAIN }} \
+              --from-literal=NEXTAUTH_SECRET=${{ secrets.ALGOFRAME_JWT_SECRET }} \
+              --from-literal=NEXT_PUBLIC_TURN_USER=${{ secrets.ALGOFRAME_TURN_USERNAME }} \
+              --from-literal=NEXT_PUBLIC_TURN_PASSWORD=${{ secrets.ALGOFRAME_TURN_PASSWORD }}
+
       - name: Apply Kubernetes Manifests
         run: |
           kubectl apply -k overlays/local

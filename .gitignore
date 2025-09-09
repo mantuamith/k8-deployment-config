@@ -2,3 +2,4 @@
 .env
 test.sh
 .DS_Store
+.env.fat

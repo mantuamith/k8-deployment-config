@@ -9,3 +9,4 @@ resources:
 #  - ../../base/redis
   - ../../base/mongodb
   - ../../base/coturn
+  - ../../base/web-app
