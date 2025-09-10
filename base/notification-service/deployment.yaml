@@ -1,0 +1,59 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: notification-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: notification-service
+  template:
+    metadata:
+      labels:
+        app: notification-service
+    spec:
+      containers:
+      - name: notification-service
+        image: ghcr.io/algoframe-private-limited/notification-service:latest
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 8089
+        env:
+        - name: SPRING_DATASOURCE_URL
+          value: jdbc:postgresql://postgres:5432/$(POSTGRES_DB)
+        - name: SPRING_DATASOURCE_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: postgres-secret
+              key: POSTGRES_USER
+        - name: SPRING_DATASOURCE_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: postgres-secret
+              key: POSTGRES_PASSWORD
+        - name: SPRING_JWT_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: jwt-secret
+              key: SPRING_JWT_SECRET
+        - name: SPRING_P8_AUTH_KEY_FILE_PATH
+          value: /var/secrets/apns/AuthKey.p8
+        volumeMounts:
+          - name: apns-key-volume
+            mountPath: /var/secrets/apns
+            readOnly: true
+        envFrom:
+        - secretRef:
+            name: postgres-secret
+        - secretRef:
+            name: jwt-secret
+        - secretRef:
+            name: apple-secret
+
+      imagePullSecrets:
+        - name: ghcr-secret
+
+      volumes:
+        - name: apns-key-volume
+          secret:
+              secretName: apns-key-secret

@@ -101,6 +101,19 @@ jobs:
               --from-literal=NEXTAUTH_SECRET=${{ secrets.ALGOFRAME_JWT_SECRET }} \
               --from-literal=NEXT_PUBLIC_TURN_USER=${{ secrets.ALGOFRAME_TURN_USERNAME }} \
               --from-literal=NEXT_PUBLIC_TURN_PASSWORD=${{ secrets.ALGOFRAME_TURN_PASSWORD }}
+          
+            kubectl create secret generic apple-secret \
+              --from-literal=SPRING_APPLE_ENV_TYPE=${{ secrets.SPRING_P8_AUTH_KEY_ID }} \
+              --from-literal=SPRING_APPLE_TEAM_ID=${{ secrets.APPLE_TEAM_ID }} \
+              --from-literal=SPRING_P8_AUTH_KEY_ID=${{ secrets.P8_AUTH_KEY_ID }}
+            
+            echo "${{ secrets.APNS_P8_KEY_B64 }}" | base64 -d > AuthKey.p8
+          
+            kubectl create secret generic apns-key-secret \
+              --from-file=AuthKey.p8
+          
+            kubectl create secret generic redis-secret \
+              --from-literal=REDIS_PASSWORD=${{secrets.REDIS_PASSWORD}}
 
       - name: Apply Kubernetes Manifests
         run: |
