@@ -63,6 +63,9 @@ jobs:
             kubectl delete secret smtp-secret --ignore-not-found
             kubectl delete secret turn-secret --ignore-not-found
             kubectl delete secret next-secret --ignore-not-found
+            kubectl delete secret apple-secret --ignore-not-found
+            kubectl delete secret apns-key-secret --ignore-not-found
+            kubectl delete secret redis-secret --ignore-not-found
             
             kubectl create secret generic postgres-secret \
               --from-literal=POSTGRES_DB=${{ secrets.ALGOFRAME_DATABASE_NAME }} \
