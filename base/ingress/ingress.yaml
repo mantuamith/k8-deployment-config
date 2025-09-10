@@ -122,7 +122,7 @@ spec:
           pathType: ImplementationSpecific
           backend:
             service:
-              name: chat-service
+              name: notification-service
               port:
                 number: 8089
   - host: api.algoframe.in
@@ -181,6 +181,6 @@ spec:
           pathType: ImplementationSpecific
           backend:
             service:
-              name: chat-service
+              name: notification-service
               port:
                 number: 8089
