@@ -40,7 +40,7 @@ spec:
            valueFrom:
              secretKeyRef:
                name: redis-secret
-               key: redis-password
+               key: REDIS_PASSWORD
         - name: SPRING_P8_AUTH_KEY_FILE_PATH
           value: /var/secrets/apns/AuthKey.p8
         volumeMounts:
