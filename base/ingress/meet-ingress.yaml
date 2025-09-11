@@ -18,4 +18,4 @@ spec:
               service:
                 name: compose-app
                 port:
-                  number: 8089
+                  number: 8079
