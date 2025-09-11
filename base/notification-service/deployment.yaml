@@ -36,6 +36,11 @@ spec:
             secretKeyRef:
               name: jwt-secret
               key: SPRING_JWT_SECRET
+        -  name: REDIS_PASSWORD
+           valueFrom:
+             secretKeyRef:
+               name: redis-secret
+               key: redis-password
         - name: SPRING_P8_AUTH_KEY_FILE_PATH
           value: /var/secrets/apns/AuthKey.p8
         volumeMounts:

@@ -66,6 +66,13 @@ spec:
             name: chat-service
             port:
               number: 8084
+      - path: /notifications(/|$)(.*)
+        pathType: ImplementationSpecific
+        backend:
+          service:
+            name: notification-service
+            port:
+              number: 8089
   - host: fat.algoframe.in
     http:
       paths:
