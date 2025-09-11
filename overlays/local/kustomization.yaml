@@ -1,13 +1,13 @@
 resources:
-#  - ../../base/auth-service
-#  - ../../base/contact-service
-#  - ../../base/meeting-service
-#  - ../../base/chat-service
-#  - ../../base/user-service
+  - ../../base/auth-service
+  - ../../base/contact-service
+  - ../../base/meeting-service
+  - ../../base/chat-service
+  - ../../base/user-service
   - ../../base/notification-service
   - ../../base/postgres
   - ../../base/ingress
   - ../../base/redis
-#  - ../../base/mongodb
-#  - ../../base/coturn
-#  - ../../base/web-app
+  - ../../base/mongodb
+  - ../../base/coturn
+  - ../../base/web-app
