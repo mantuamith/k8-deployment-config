@@ -1,0 +1,55 @@
+# .github/workflows/deploy-webapp.yaml
+name: Deploy Web App
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Target environment"
+        required: true
+        default: "FAT"
+        type: choice
+        options:
+          - FAT
+          - PROD
+      commit_sha:
+        description: "Commit SHA tag for the image (leave empty to use latest)"
+        required: false
+        default: ""
+
+jobs:
+  webapp-deploy:
+    name: Deploy Web App (${{ github.event.inputs.environment }})
+    runs-on: ${{ github.event.inputs.environment == 'PROD' && 'self-hosted-prod' || 'self-hosted-fat' }}
+    environment: ${{ github.event.inputs.environment }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Resolve Image Tag
+        id: tag
+        run: |
+          if [ -z "${{ github.event.inputs.commit_sha }}" ]; then
+            echo "Using fallback: latest"
+            echo "tag=latest" >> $GITHUB_OUTPUT
+          else
+            echo "Using commit SHA: ${{ github.event.inputs.commit_sha }}"
+            echo "tag=${{ github.event.inputs.commit_sha }}" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Deploy Web App
+        run: |
+          set -e
+          TAG="${{ steps.tag.outputs.tag }}"
+          IMAGE="ghcr.io/algoframe-private-limited/web-app:$TAG"
+
+          echo "▶ Deploying Web App with image $IMAGE"
+
+          # Ensure manifests exist/applied
+          kubectl apply -k base/web-app
+
+          # Update image in deployment
+          kubectl set image deployment/web-app web-app=$IMAGE -n default
+
+          # Rollout restart to force redeploy if same tag reused
+          kubectl rollout restart deployment/web-app -n default

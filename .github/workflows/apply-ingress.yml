@@ -1,0 +1,28 @@
+# .github/workflows/apply-ingress.yaml
+name: Apply Ingress
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Target environment"
+        required: true
+        default: "FAT"
+        type: choice
+        options:
+          - FAT
+          - PROD
+
+jobs:
+  apply-ingress:
+    name: Apply Ingress (${{ github.event.inputs.environment }})
+    runs-on: ${{ github.event.inputs.environment == 'PROD' && 'self-hosted-prod' || 'self-hosted-fat' }}
+    environment: ${{ github.event.inputs.environment }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Apply Ingress
+        run: |
+          set -e
+          kubectl apply -k overlays/base/ingress

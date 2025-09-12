@@ -1,0 +1,79 @@
+# .github/workflows/deploy-backend.yaml
+name: Deploy Backend Services
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Target environment"
+        required: true
+        default: "FAT"
+        type: choice
+        options:
+          - FAT
+          - PROD
+      commit_sha:
+        description: "Commit SHA tag for the image (short or full, leave empty to use latest)"
+        required: false
+        default: ""
+      services:
+        description: "Which backend service to deploy?"
+        required: true
+        type: choice
+        options:
+          - all
+          - auth-service
+          - chat-service
+          - contact-service
+          - meeting-service
+          - user-service
+          - notification-service
+        default: all
+
+jobs:
+  backend-deploy:
+    name: Deploy Backend (${{ github.event.inputs.environment }})
+    runs-on: ${{ github.event.inputs.environment == 'PROD' && 'self-hosted-prod' || 'self-hosted-fat' }}
+    environment: ${{ github.event.inputs.environment }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Resolve Image Tag
+        id: tag
+        run: |
+          if [ -z "${{ github.event.inputs.commit_sha }}" ]; then
+            echo "Using fallback: latest"
+            echo "tag=latest" >> $GITHUB_OUTPUT
+          else
+            echo "Using commit SHA: ${{ github.event.inputs.commit_sha }}"
+            echo "tag=${{ github.event.inputs.commit_sha }}" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Deploy Backend Services
+        run: |
+          set -e
+          TAG="${{ steps.tag.outputs.tag }}"
+
+          if [ "${{ github.event.inputs.services }}" = "all" ]; then
+            TARGETS="auth-service chat-service contact-service meeting-service user-service notification-service"
+          else
+            TARGETS="${{ github.event.inputs.services }}"
+          fi
+
+          echo "Deploying backend services: $TARGETS with image tag $TAG"
+
+          for svc in $TARGETS; do
+            echo "▶ Processing $svc ..."
+
+            IMAGE="ghcr.io/algoframe-private-limited/$svc:$TAG"
+
+            # Apply manifests (create if missing)
+            kubectl apply -k base/$svc
+
+            # Update image
+            kubectl set image deployment/$svc $svc=$IMAGE -n default
+
+            # Rollout restart (forces redeploy if same tag used)
+            kubectl rollout restart deployment/$svc -n default
+          done
