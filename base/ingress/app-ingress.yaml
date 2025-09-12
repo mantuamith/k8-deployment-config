@@ -8,8 +8,32 @@ metadata:
     nginx.ingress.kubernetes.io/backend-protocol: "HTTP"
 spec:
   ingressClassName: nginx
+  tls:
+  - hosts:
+    - api.algoframe.local
+    secretName: algoframe-tls
   rules:
     - host: fatapp.algoframe.in
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: web-app
+                port:
+                  number: 3000
+    - host: app.algoframe.in
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: web-app
+                port:
+                  number: 3000
+    - host: app.algoframe.local
       http:
         paths:
           - path: /
