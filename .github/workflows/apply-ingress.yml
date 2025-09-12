@@ -22,6 +22,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Delete Existing Ingresses
+        run: |
+          echo "Deleting all existing Ingresses in namespace default..."
+          kubectl delete ingress --all -n default || echo "No ingress to delete."
+
       - name: Apply Ingress
         run: |
           set -e
