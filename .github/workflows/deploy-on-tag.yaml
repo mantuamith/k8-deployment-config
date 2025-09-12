@@ -79,8 +79,8 @@ jobs:
               --from-literal=MONGO_INITDB_ROOT_PASSWORD=${{ secrets.ALGOFRAME_MONGODB_PASSWORD }}
           
             kubectl create secret generic jwt-secret \
-              --from-literal=SPRING_JWT_SECRET=${{ secrets.ALGOFRAME_JWT_SECRET }} \
-              --from-literal=SPRING_OTP_SECRET=${{ secrets.ALGOFRAME_OTP_SECRET }}
+              --from-literal=SPRING_JWT_SECRET="${{ secrets.ALGOFRAME_JWT_SECRET }}" \
+              --from-literal=SPRING_OTP_SECRET="${{ secrets.ALGOFRAME_OTP_SECRET }}"
 
             kubectl create secret generic turn-secret \
               --from-literal=TURN_USERNAME="${{ secrets.ALGOFRAME_TURN_USERNAME }}" \
