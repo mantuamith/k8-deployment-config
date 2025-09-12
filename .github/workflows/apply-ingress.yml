@@ -25,4 +25,4 @@ jobs:
       - name: Apply Ingress
         run: |
           set -e
-          kubectl apply -k overlays/base/ingress
+          kubectl apply -k base/ingress
