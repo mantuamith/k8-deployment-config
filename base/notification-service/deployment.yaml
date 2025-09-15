@@ -41,21 +41,6 @@ spec:
              secretKeyRef:
                name: redis-secret
                key: REDIS_PASSWORD
-        - name: SPRING_APPLE_ENV_TYPE
-          valueFrom:
-            secretKeyRef:
-              name: apple-secret
-              key: SPRING_APPLE_ENV_TYPE
-        - name: SPRING_APPLE_TEAM_ID
-          valueFrom:
-            secretKeyRef:
-              name: apple-secret
-              key: SPRING_APPLE_TEAM_ID
-        - name: SPRING_P8_AUTH_KEY_ID
-          valueFrom:
-            secretKeyRef:
-              name: apple-secret
-              key: SPRING_P8_AUTH_KEY_ID
         - name: SPRING_P8_AUTH_KEY_FILE_PATH
           value: /var/secrets/apns/AuthKey.p8
         volumeMounts:
@@ -65,6 +50,8 @@ spec:
         envFrom:
         - secretRef:
             name: postgres-secret
+        - secretRef:
+            name: apple-secret
 
       imagePullSecrets:
         - name: ghcr-secret
