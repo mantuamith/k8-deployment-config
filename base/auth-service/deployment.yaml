@@ -76,6 +76,11 @@ spec:
             secretKeyRef:
               name: mongodb-secret
               key: MONGODB_URI_AUTHDB
+        - name: REDIS_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: redis-secret
+              key: REDIS_PASSWORD
         envFrom:
         - secretRef:
             name: postgres-secret
