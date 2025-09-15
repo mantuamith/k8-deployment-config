@@ -16,25 +16,44 @@ on:
         description: "Commit SHA tag for the image (short or full, leave empty to use latest)"
         required: false
         default: ""
-      services:
-        description: "Which backend service to deploy?"
+      auth-service:
+        description: 'Deploy auth-service?'
         required: true
-        type: choice
-        options:
-          - all
-          - auth-service
-          - chat-service
-          - contact-service
-          - meeting-service
-          - user-service
-          - notification-service
-        default: all
+        default: 'true'
+        type: boolean
+      chat-service:
+        description: 'Deploy chat-service?'
+        required: true
+        default: 'true'
+        type: boolean
+      contact-service:
+        description: 'Deploy contact-service?'
+        required: true
+        default: 'true'
+        type: boolean
+      meeting-service:
+        description: 'Deploy meeting-service?'
+        required: true
+        default: 'true'
+        type: boolean
+      user-service:
+        description: 'Deploy user-service?'
+        required: true
+        default: 'true'
+        type: boolean
+      notification-service:
+        description: 'Deploy notification-service?'
+        required: true
+        default: 'true'
+        type: boolean
 
 jobs:
   backend-deploy:
     name: Deploy Backend (${{ github.event.inputs.environment }})
     runs-on: ${{ github.event.inputs.environment == 'PROD' && 'self-hosted-prod' || 'self-hosted-fat' }}
     environment: ${{ github.event.inputs.environment }}
+    outputs:
+      matrix-services: ${{ steps.set-matrix.outputs.services }}
 
     steps:
       - uses: actions/checkout@v4
@@ -50,30 +69,49 @@ jobs:
             echo "tag=${{ github.event.inputs.commit_sha }}" >> $GITHUB_OUTPUT
           fi
 
-      - name: Deploy Backend Services
+      - name: Set matrix based on inputs
+        id: set-matrix
+        run: |
+          SERVICES=()
+          if [ "${{ github.event.inputs.auth-service }}" == "true" ]; then SERVICES+=("\"auth-service\""); fi
+          if [ "${{ github.event.inputs.chat-service }}" == "true" ]; then SERVICES+=("\"chat-service\""); fi
+          if [ "${{ github.event.inputs.contact-service }}" == "true" ]; then SERVICES+=("\"contact-service\""); fi
+          if [ "${{ github.event.inputs.meeting-service }}" == "true" ]; then SERVICES+=("\"meeting-service\""); fi
+          if [ "${{ github.event.inputs.user-service }}" == "true" ]; then SERVICES+=("\"user-service\""); fi
+          if [ "${{ github.event.inputs.notification-service }}" == "true" ]; then SERVICES+=("\"notification-service\""); fi
+
+          SERVICES_JOINED=$(IFS=, ; echo "${SERVICES[*]}")
+          MATRIX_JSON="{\"service\":[${SERVICES_JOINED}]}"
+
+          echo "MATRIX_JSON=$MATRIX_JSON"
+          echo "services=$MATRIX_JSON" >> $GITHUB_OUTPUT
+
+  deploy-services:
+    needs: backend-deploy
+    runs-on: ${{ github.event.inputs.environment == 'PROD' && 'self-hosted-prod' || 'self-hosted-fat' }}
+    strategy:
+      matrix: ${{ fromJSON(needs.backend-deploy.outputs.matrix-services) }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Deploy ${{ matrix.service }}
         run: |
           set -e
-          TAG="${{ steps.tag.outputs.tag }}"
+          TAG="${{ needs.backend-deploy.outputs.tag }}"
+          SVC="${{ matrix.service }}"
+          IMAGE="ghcr.io/algoframe-private-limited/$SVC:$TAG"
 
-          if [ "${{ github.event.inputs.services }}" = "all" ]; then
-            TARGETS="auth-service chat-service contact-service meeting-service user-service notification-service"
-          else
-            TARGETS="${{ github.event.inputs.services }}"
-          fi
+          echo "▶ Deploying $SVC with image $IMAGE"
 
-          echo "Deploying backend services: $TARGETS with image tag $TAG"
+          # Apply manifests (create if missing)
+          kubectl apply -k base/$SVC
 
-          for svc in $TARGETS; do
-            echo "▶ Processing $svc ..."
+          # Update image
+          kubectl set image deployment/$SVC $SVC=$IMAGE -n default
 
-            IMAGE="ghcr.io/algoframe-private-limited/$svc:$TAG"
+          # Restart rollout
+          kubectl rollout restart deployment/$SVC -n default
 
-            # Apply manifests (create if missing)
-            kubectl apply -k base/$svc
-
-            # Update image
-            kubectl set image deployment/$svc $svc=$IMAGE -n default
-
-            # Rollout restart (forces redeploy if same tag used)
-            kubectl rollout restart deployment/$svc -n default
-          done
+          # Wait for rollout to succeed
+          kubectl rollout status deployment/$SVC -n default --timeout=120s
