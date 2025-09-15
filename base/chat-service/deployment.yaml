@@ -34,11 +34,6 @@ spec:
             secretKeyRef:
               name: redis-secret
               key: REDIS_PASSWORD
-        envFrom:
-          - secretRef:
-              name: mongodb-secret
-          - secretRef:
-              name: jwt-secret
       imagePullSecrets:
         - name: ghcr-secret
 
