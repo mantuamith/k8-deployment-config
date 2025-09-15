@@ -62,6 +62,9 @@ spec:
           - name: apns-key-volume
             mountPath: /var/secrets/apns
             readOnly: true
+        envFrom:
+        - secretRef:
+            name: postgres-secret
 
       imagePullSecrets:
         - name: ghcr-secret
