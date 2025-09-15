@@ -1,0 +1,54 @@
+# .github/workflows/deploy-backend.yaml
+name: Deploy DB Services
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Target environment"
+        required: true
+        default: "FAT"
+        type: choice
+        options:
+          - FAT
+          - PROD
+      services:
+        description: "Which DB service to deploy?"
+        required: true
+        type: choice
+        options:
+          - all
+          - postgres
+          - redis
+          - mongodb
+        default: all
+
+jobs:
+  backend-deploy:
+    name: Deploy DB service (${{ github.event.inputs.environment }})
+    runs-on: ${{ github.event.inputs.environment == 'PROD' && 'self-hosted-prod' || 'self-hosted-fat' }}
+    environment: ${{ github.event.inputs.environment }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Deploy DB Services
+        run: |
+          set -e
+          TAG="${{ steps.tag.outputs.tag }}"
+
+          if [ "${{ github.event.inputs.services }}" = "all" ]; then
+            TARGETS="postgres redis mongodb"
+          else
+            TARGETS="${{ github.event.inputs.services }}"
+          fi
+
+          echo "Deploying DB services: $TARGETS"
+
+          for svc in $TARGETS; do
+            echo "▶ Processing $svc ..."
+
+            # Apply manifests (create if missing)
+            kubectl apply -k base/$svc
+
+          done
