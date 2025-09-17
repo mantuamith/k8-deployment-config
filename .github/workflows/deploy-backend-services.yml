@@ -54,6 +54,7 @@ jobs:
     environment: ${{ github.event.inputs.environment }}
     outputs:
       matrix-services: ${{ steps.set-matrix.outputs.services }}
+      tag: ${{ steps.tag.outputs.tag }}
 
     steps:
       - uses: actions/checkout@v4
