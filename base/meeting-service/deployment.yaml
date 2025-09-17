@@ -46,6 +46,8 @@ spec:
               name: postgres-secret
           - secretRef:
               name: jwt-secret
+          - secretRef:
+              name: common-secret
 
       imagePullSecrets:
         - name: ghcr-secret
