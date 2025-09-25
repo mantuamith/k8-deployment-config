@@ -31,7 +31,7 @@ spec:
                   --log-file=stdout \
                   --lt-cred-mech \
                   --realm=fat.algoframe.in \
-                  --user=${TURN_USERNAME}:${TURN_PASSWORD} \
+                  --static-auth-secret=${TURN_SECRET} \
                   --external-ip=${EXTERNAL_IP}
           env:
             - name: TURN_USERNAME

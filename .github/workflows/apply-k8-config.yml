@@ -1,5 +1,5 @@
 # .github/workflows/deploy-backend.yaml
-name: Deploy DB Services
+name: Deploy DB Services & Configuration
 
 on:
   workflow_dispatch:
@@ -21,6 +21,7 @@ on:
           - postgres
           - redis
           - mongodb
+          - coturn
         default: all
 
 jobs:
