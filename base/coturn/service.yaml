@@ -3,15 +3,17 @@ kind: Service
 metadata:
   name: coturn
 spec:
-  type: LoadBalancer
+  type: NodePort
   ports:
     - port: 3478
-      name: udp3478
+      targetPort: 3478
       protocol: UDP
-      targetPort: 3478
+      name: udp3478
+      nodePort: 31478   # NodePort must be between 30000-32767
     - port: 3478
-      name: tcp3478
-      protocol: TCP
       targetPort: 3478
+      protocol: TCP
+      name: tcp3478
+      nodePort: 31479   # TCP port for TURN over TCP
   selector:
     app: coturn
