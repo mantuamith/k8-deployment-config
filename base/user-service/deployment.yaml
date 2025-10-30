@@ -34,5 +34,7 @@ spec:
         envFrom:
         - secretRef:
             name: postgres-secret
+        - secretRef:
+            name: redis-secret
       imagePullSecrets:
         - name: ghcr-secret
