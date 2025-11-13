@@ -4,7 +4,7 @@ name: Deploy Backend Services (OLD)
 
 on:
   repository_dispatch:
-    types: [deploy-latest-image]
+    types: [deploy-latest-image1]
 
   workflow_dispatch:
     inputs:
