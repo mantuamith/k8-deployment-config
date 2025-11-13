@@ -2,8 +2,6 @@
 name: Deploy Backend Services
 
 on:
-  repository_dispatch:
-    types: [ deploy-latest-image ]
   workflow_dispatch:
     inputs:
       environment:

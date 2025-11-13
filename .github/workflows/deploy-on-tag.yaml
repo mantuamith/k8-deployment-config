@@ -1,72 +1,75 @@
-# .gitHub/workflows/deploy-on-tag.yaml
-
-name: Deploy Backend Services (OLD)
+name: Deploy Backend Services(Automatic By Backend repo)
 
 on:
   repository_dispatch:
-    types: [deploy-latest-image1]
+    types: [ deploy-latest-image ]
 
-  workflow_dispatch:
-    inputs:
-      environment:
-        description: 'Target environment'
-        required: true
-        default: 'FAT'
-        type: choice
-        options:
-          - FAT
-          - PROD
-      image_tag:
-        description: 'Docker image tag to deploy (e.g., latest, sha256:...)'
-        required: false
-        default: 'latest'
-      deploy:
-        description: "Trigger Kubernetes rollout/restart?"
-        required: true
-        type: choice
-        options:
-          - "false"
-          - "true"
-        default: "false"
-      services:
-        description: "Select which service(s) to restart (only if deploy=true)"
-        type: choice
-        required: false
-        options:
-          - all
-          - auth-service
-          - user-service
-          - contact-service
-          - meeting-service
-          - chat-service
-          - web-app
-        default: ""
+permissions:
+  contents: read
 
 jobs:
-  deploy:
-    name: Deploy to Kubernetes (${{ github.event.inputs.environment == 'PROD' && 'PROD' || 'FAT' }})
-    runs-on: ${{ github.event.inputs.environment == 'PROD' && 'self-hosted-prod' || 'self-hosted-fat' }}
-    environment: ${{ github.event.inputs.environment }}
-    steps:
-      - name: Checkout Code
-        uses: actions/checkout@v4
+  backend-deploy:
+    name: Deploy Backend (${{ github.event.client_payload.environment }})
+    runs-on: ${{ github.event.client_payload.environment == 'PROD' && 'self-hosted-prod' || 'self-hosted-fat' }}
+    environment: ${{ github.event.client_payload.environment }}
+    outputs:
+      matrix-services: ${{ steps.set-matrix.outputs.services }}
+      tag: ${{ steps.tag.outputs.tag }}
 
-      - name: Restart Kubernetes Deployment(s)
-#        if: github.event_name == 'workflow_dispatch' && github.event.inputs.deploy == 'true'
-        if: github.event.inputs.deploy == 'true'
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Resolve Image Tag
+        id: tag
         run: |
-          SERVICES="${{ github.event.inputs.services }}"
-          if [ "$SERVICES" = "all" ]; then
-            echo "Restarting all deployments..."
-            kubectl rollout restart deployment auth-service -n default
-            kubectl rollout restart deployment user-service -n default
-            kubectl rollout restart deployment contact-service -n default
-            kubectl rollout restart deployment meeting-service -n default
-            kubectl rollout restart deployment chat-service -n default
+          if [ -z "${{ github.event.client_payload.commit_sha }}" ]; then
+            echo "Using fallback tag: latest"
+            echo "tag=latest" >> $GITHUB_OUTPUT
           else
-            echo "Restarting deployment: $SERVICE"
-            kubectl rollout restart deployment/$SERVICE
+            echo "Using commit SHA: ${{ github.event.client_payload.commit_sha }}"
+            echo "tag=${{ github.event.client_payload.commit_sha }}" >> $GITHUB_OUTPUT
           fi
-      - name: Tag Info
+
+      - name: Set matrix based on changed_services
+        id: set-matrix
         run: |
-            echo "Deploying tag: ${{ github.ref }}"
+          # Read changed_services array from the repository_dispatch payload
+          echo '${{ toJson(github.event.client_payload.changed_services) }}' > changed.json
+          echo "Payload changed_services:"
+          cat changed.json
+
+          # Use jq (available on GitHub runners) to transform into a proper JSON matrix
+          MATRIX_JSON=$(jq -c '{service: .}' changed.json)
+
+          echo "Final matrix JSON: $MATRIX_JSON"
+          echo "services=$MATRIX_JSON" >> $GITHUB_OUTPUT
+
+  deploy-services:
+    needs: backend-deploy
+    runs-on: ${{ github.event.client_payload.environment == 'PROD' && 'self-hosted-prod' || 'self-hosted-fat' }}
+    strategy:
+      matrix: ${{ fromJSON(needs.backend-deploy.outputs.matrix-services) }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Deploy ${{ matrix.service }}
+        run: |
+          set -e
+          TAG="${{ needs.backend-deploy.outputs.tag }}"
+          SVC="${{ matrix.service }}"
+          IMAGE="ghcr.io/algoframe-private-limited/$SVC:$TAG"
+
+          echo "▶ Deploying $SVC with image $IMAGE"
+
+          # Apply manifests (create if missing)
+          kubectl apply -k base/$SVC
+
+          # Update image
+          kubectl set image deployment/$SVC $SVC=$IMAGE -n default
+
+          # Restart rollout
+          kubectl rollout restart deployment/$SVC -n default
+
+          # Wait for rollout to succeed
+          kubectl rollout status deployment/$SVC -n default --timeout=120s
