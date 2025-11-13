@@ -5,6 +5,7 @@ resources:
   - ../../base/chat-service
   - ../../base/user-service
   - ../../base/notification-service
+  - ../../base/signaling-service
   - ../../base/postgres
   - ../../base/ingress
   - ../../base/redis
