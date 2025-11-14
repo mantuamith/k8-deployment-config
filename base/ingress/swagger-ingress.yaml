@@ -22,3 +22,14 @@ spec:
                 name: swagger-ui
                 port:
                   number: 8078
+
+    - host: fat.algoframe.in
+      http:
+        paths:
+          - path: /docs(/|$)(.*)
+            pathType: ImplementationSpecific
+            backend:
+              service:
+                name: swagger-ui
+                port:
+                  number: 8078
