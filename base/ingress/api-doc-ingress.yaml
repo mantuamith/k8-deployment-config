@@ -1,0 +1,53 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: swagger-api-doc
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /v3/api-docs
+    nginx.ingress.kubernetes.io/use-regex: "true"
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts:
+        - api.algoframe.local
+      secretName: algoframe-tls
+  rules:
+    - host: api.algoframe.local
+      http:
+        paths:
+          - path: /api/docs/auth(/|$)(.*)
+            pathType: ImplementationSpecific
+            backend:
+              service:
+                name: auth-service
+                port:
+                  number: 8081
+
+          - path: /api/docs/messages(/|$)(.*)
+            pathType: ImplementationSpecific
+            backend:
+              service:
+                name: chat-service
+                port:
+                  number: 8084
+          - path: /api/docs/contacts(/|$)(.*)
+            pathType: ImplementationSpecific
+            backend:
+              service:
+                name: contact-service
+                port:
+                  number: 8086
+          - path: /api/docs/meetings(/|$)(.*)
+            pathType: ImplementationSpecific
+            backend:
+              service:
+                name: meeting-service
+                port:
+                  number: 8085
+          - path: /api/docs/notifications(/|$)(.*)
+            pathType: ImplementationSpecific
+            backend:
+              service:
+                name: notification-service
+                port:
+                  number: 8089

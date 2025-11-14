@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: swagger-ui
+spec:
+  selector:
+    matchLabels:
+      app: swagger-ui
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: swagger-ui
+    spec:
+      containers:
+        - name: swagger-ui
+          image: swaggerapi/swagger-ui
+          ports:
+            - containerPort: 8080
+          env:
+            - name: URLS
+              value: |
+                [
+                  {"url": "/api/docs/auth", "name": "Authentication Service"}
+                ]
+            - name: SWAGGER_BASE_PATH
+              value: "/docs"
