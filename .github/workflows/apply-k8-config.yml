@@ -24,11 +24,20 @@ on:
           - coturn
           - swagger
         default: all
+      runner:
+        description: "Select runner"
+        required: true
+        default: "self-hosted-fat"
+        type: choice
+        options:
+          - self-hosted-fat
+          - self-hosted-prod
+          - self-hosted-fatmeet
 
 jobs:
   backend-deploy:
     name: Deploy DB service (${{ github.event.inputs.environment }})
-    runs-on: ${{ github.event.inputs.environment == 'PROD' && 'self-hosted-prod' || 'self-hosted-fat' }}
+    runs-on: ${{ github.event.inputs.runner }}
     environment: ${{ github.event.inputs.environment }}
 
     steps:

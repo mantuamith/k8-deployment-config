@@ -1,0 +1,28 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: postgres-fat-restore
+  namespace: fat
+spec:
+  template:
+    spec:
+      containers:
+        - name: pgrestore
+          image: postgres:14
+          command: ["sh", "-c"]
+          args:
+            - pg_restore --clean --no-owner -d "$PG_URI" /restore/prod.dump
+          envFrom:
+            - secretRef:
+                name: postgres-secret
+          env:
+            - name: PG_URI
+              value: "postgresql://$(POSTGRES_USER):$(POSTGRES_PASSWORD)@postgres:5432/$(POSTGRES_DB)"
+          volumeMounts:
+            - name: restore
+              mountPath: /restore
+      restartPolicy: Never
+      volumes:
+        - name: restore
+          persistentVolumeClaim:
+            claimName: pg-fat-pvc

@@ -1,0 +1,42 @@
+name: DB Dump or Restore
+
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: "Select operation"
+        required: true
+        default: "dump"
+        type: choice
+        options:
+          - dump
+          - restore
+      runner:
+        description: "Select runner"
+        required: true
+        default: "self-hosted-fat"
+        type: choice
+        options:
+          - self-hosted-fat
+          - self-hosted-prod
+          - self-hosted-fatmeet
+
+jobs:
+  db-operation:
+    name: Run ${{ github.event.inputs.operation }} on ${{ github.event.inputs.environment }}
+    runs-on: ${{ github.event.inputs.runner }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Execute DB Operation
+        run: |
+          if [ "$OP" = "dump" ]; then
+            echo "Applying dump jobs..."
+            kubectl apply -f k8s/base/jobs/dump-mongo.yaml
+            kubectl apply -f k8s/base/jobs/dump-postgres.yaml
+          else
+            echo "Applying restore jobs..."
+            kubectl apply -f k8s/base/jobs/restore-mongo.yaml
+            kubectl apply -f k8s/base/jobs/restore-postgres.yaml
+          fi

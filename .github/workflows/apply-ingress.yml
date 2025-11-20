@@ -12,11 +12,20 @@ on:
         options:
           - FAT
           - PROD
+      runner:
+        description: "Select runner"
+        required: true
+        default: "self-hosted-fat"
+        type: choice
+        options:
+          - self-hosted-fat
+          - self-hosted-prod
+          - self-hosted-fatmeet
 
 jobs:
   apply-ingress:
     name: Apply Ingress (${{ github.event.inputs.environment }})
-    runs-on: ${{ github.event.inputs.environment == 'PROD' && 'self-hosted-prod' || 'self-hosted-fat' }}
+    runs-on: ${{ github.event.inputs.runner }}
     environment: ${{ github.event.inputs.environment }}
 
     steps:

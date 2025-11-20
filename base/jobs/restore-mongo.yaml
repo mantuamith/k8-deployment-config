@@ -1,0 +1,33 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: mongo-fat-restore
+  namespace: fat
+spec:
+  template:
+    spec:
+      containers:
+        - name: mongorestore
+          image: mongo:6
+          command: ["sh", "-c"]
+          args:
+            - mongorestore --drop --uri="$MONGO_URI" /restore
+          env:
+            - name: MONGODB_URI
+              valueFrom:
+                secretKeyRef:
+                  name: mongodb-secret
+                  key: MONGODB_URI
+            - name: MONGODB_URI_AUTHDB
+              valueFrom:
+                secretKeyRef:
+                  name: mongodb-secret
+                  key: MONGODB_URI_AUTHDB
+          volumeMounts:
+            - name: restore
+              mountPath: /restore
+      restartPolicy: Never
+      volumes:
+        - name: restore
+          persistentVolumeClaim:
+            claimName: mongo-fat-pvc

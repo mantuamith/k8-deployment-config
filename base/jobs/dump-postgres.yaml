@@ -1,0 +1,28 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: postgres-prod-dump
+  namespace: prod
+spec:
+  template:
+    spec:
+      containers:
+        - name: pgdump
+          image: postgres:14
+          command: ["sh", "-c"]
+          args:
+            - pg_dump -Fc --dbname="$PG_URI" -f /dump/prod.dump
+          envFrom:
+            - secretRef:
+                name: postgres-secret
+          env:
+            - name: PG_URI
+              value: "postgresql://$(POSTGRES_USER):$(POSTGRES_PASSWORD)@postgres:5432/$(POSTGRES_DB)"
+
+          volumeMounts:
+            - name: dump
+              mountPath: /dump
+      restartPolicy: Never
+      volumes:
+        - name: dump
+          emptyDir: {}
