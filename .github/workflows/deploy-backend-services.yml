@@ -2,14 +2,6 @@ name: Deploy Backend Services
 on:
   workflow_dispatch:
     inputs:
-      environment:
-        description: "Target environment"
-        required: true
-        default: "FAT"
-        type: choice
-        options:
-          - FAT
-          - PROD
       commit_sha:
         description: "Commit SHA tag for the image (short or full, leave empty to use latest)"
         required: false
@@ -108,7 +100,7 @@ jobs:
 
   deploy-services:
     needs: backend-deploy
-    runs-on: ${{ github.event.inputs.environment == 'PROD' && 'self-hosted-prod' || 'self-hosted-fat' }}
+    runs-on: ${{ github.event.inputs.runner }}
     strategy:
       matrix: ${{ fromJSON(needs.backend-deploy.outputs.matrix-services) }}
 
