@@ -23,7 +23,7 @@ on:
 
 jobs:
   db-operation:
-    name: Run ${{ github.event.inputs.operation }} on ${{ github.event.inputs.environment }}
+    name: Run ${{ github.event.inputs.operation }} on ${{ github.event.inputs.runner }}
     runs-on: ${{ github.event.inputs.runner }}
 
     steps:
@@ -31,7 +31,7 @@ jobs:
 
       - name: Execute DB Operation
         run: |
-          if [ "$OP" = "dump" ]; then
+          if [ "${{ github.event.inputs.operation }}" = "dump" ]; then
             echo "Applying dump jobs..."
             kubectl apply -f k8s/base/jobs/dump-mongo.yaml
             kubectl apply -f k8s/base/jobs/dump-postgres.yaml
