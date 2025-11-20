@@ -33,10 +33,10 @@ jobs:
         run: |
           if [ "${{ github.event.inputs.operation }}" = "dump" ]; then
             echo "Applying dump jobs..."
-            kubectl apply -f k8s/base/jobs/dump-mongo.yaml
-            kubectl apply -f k8s/base/jobs/dump-postgres.yaml
+            kubectl apply -f base/jobs/dump-mongo.yaml
+            kubectl apply -f base/jobs/dump-postgres.yaml
           else
             echo "Applying restore jobs..."
-            kubectl apply -f k8s/base/jobs/restore-mongo.yaml
-            kubectl apply -f k8s/base/jobs/restore-postgres.yaml
+            kubectl apply -f base/jobs/restore-mongo.yaml
+            kubectl apply -f base/jobs/restore-postgres.yaml
           fi
