@@ -2,7 +2,6 @@ apiVersion: batch/v1
 kind: Job
 metadata:
   name: postgres-fat-restore
-  namespace: fat
 spec:
   template:
     spec:
