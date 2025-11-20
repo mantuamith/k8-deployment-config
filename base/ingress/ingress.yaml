@@ -212,3 +212,69 @@ spec:
               name: signaling-service
               port:
                 number: 8091
+  - host: fatmeet.algoframe.in
+    http:
+      paths:
+        - path: /auth(/|$)(.*)
+          pathType: ImplementationSpecific
+          backend:
+            service:
+              name: auth-service
+              port:
+                number: 8081
+        - path: /api/user(/|$)(.*)
+          pathType: ImplementationSpecific
+          backend:
+            service:
+              name: user-service
+              port:
+                number: 8082
+        - path: /api/messages(/|$)(.*)
+          pathType: ImplementationSpecific
+          backend:
+            service:
+              name: chat-service
+              port:
+                number: 8084
+        - path: /api/contacts(/|$)(.*)
+          pathType: ImplementationSpecific
+          backend:
+            service:
+              name: contact-service
+              port:
+                number: 8086
+        - path: /api/meetings(/|$)(.*)
+          pathType: ImplementationSpecific
+          backend:
+            service:
+              name: meeting-service
+              port:
+                number: 8085
+        - path: /chat-ws(/|$)(.*)
+          pathType: ImplementationSpecific
+          backend:
+            service:
+              name: chat-service
+              port:
+                number: 8084
+        - path: /chat-ws-plain(/|$)(.*)
+          pathType: ImplementationSpecific
+          backend:
+            service:
+              name: chat-service
+              port:
+                number: 8084
+        - path: /notifications(/|$)(.*)
+          pathType: ImplementationSpecific
+          backend:
+            service:
+              name: notification-service
+              port:
+                number: 8089
+        - path: /signaling(/|$)(.*)
+          pathType: ImplementationSpecific
+          backend:
+            service:
+              name: signaling-service
+              port:
+                number: 8091

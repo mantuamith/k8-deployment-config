@@ -1,6 +1,6 @@
 resources:
   - ingress.yaml
-  - meet-ingress.yaml
-  - app-ingress.yaml
-  - swagger-ingress.yaml
-  - api-doc-ingress.yaml
+#  - meet-ingress.yaml
+#  - app-ingress.yaml
+#  - swagger-ingress.yaml
+#  - api-doc-ingress.yaml
