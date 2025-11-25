@@ -20,6 +20,7 @@ on:
           - self-hosted-fat
           - self-hosted-prod
           - self-hosted-fatmeet
+          - prod-api-aws
 
 jobs:
   db-operation:
