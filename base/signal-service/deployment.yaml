@@ -35,7 +35,7 @@ spec:
               valueFrom:
                 secretKeyRef:
                   name: jwt-secret
-                  key: SPRING_JWT_SECRET1
+                  key: SPRING_JWT_SECRET
             - name: SPRING_DATASOURCE_URL_MONGODB
               valueFrom:
                 secretKeyRef:
