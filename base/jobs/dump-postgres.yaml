@@ -24,4 +24,5 @@ spec:
       restartPolicy: Never
       volumes:
         - name: dump
-          emptyDir: {}
+          persistentVolumeClaim:
+            claimName: postgres-dump-pvc

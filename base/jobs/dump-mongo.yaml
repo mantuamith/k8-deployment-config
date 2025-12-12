@@ -28,6 +28,8 @@ spec:
             - name: dump
               mountPath: /dump
       restartPolicy: Never
+
       volumes:
         - name: dump
-          emptyDir: {}   # or a real PVC
+          persistentVolumeClaim:
+            claimName: mongo-dump-pvc

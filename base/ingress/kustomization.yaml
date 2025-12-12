@@ -1,7 +1,8 @@
 resources:
-  - prod-api-ingress.yaml
+#  - prod-api-ingress.yaml
 #  - ingress.yaml
 #  - meet-ingress.yaml
 #  - app-ingress.yaml
 #  - swagger-ingress.yaml
-#  - api-doc-ingress.yaml
+  - fat-api-ingress.yaml
+  - api-doc-ingress.yaml
