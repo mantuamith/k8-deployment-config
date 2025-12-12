@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: signal-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: signal-service
+  template:
+    metadata:
+      labels:
+        app: signal-service
+    spec:
+      containers:
+        - name: signal-service
+          image: ghcr.io/algoframe-private-limited/signal-service:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8093
+          envFrom:
+            - secretRef:
+                name: postgres-secret
+            - secretRef:
+                name: jwt-secret
+            - secretRef:
+                name: mongodb-secret
+      imagePullSecrets:
+        - name: ghcr-secret

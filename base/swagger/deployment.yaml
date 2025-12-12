@@ -27,6 +27,7 @@ spec:
                   {"url": "/api/docs/meetings", "name": "Meeting Service"},
                   {"url": "/api/docs/notifications", "name": "Notification Service"},
                   {"url": "/api/docs/signaling", "name": "Signaling Service"},
+                  {"url": "/api/docs/signal", "name": "Signal Service"},
                 ]
             - name: SWAGGER_BASE_PATH
               value: "/docs"

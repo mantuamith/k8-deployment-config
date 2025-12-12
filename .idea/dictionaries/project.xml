@@ -15,6 +15,7 @@
       <w>loadtest</w>
       <w>nextauth</w>
       <w>requirepass</w>
+      <w>sonai</w>
       <w>turnserver</w>
     </words>
   </dictionary>
