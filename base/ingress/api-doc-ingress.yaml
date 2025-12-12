@@ -51,6 +51,13 @@ spec:
                 name: notification-service
                 port:
                   number: 8089
+          - path: /api/docs/signal(/|$)(.*)
+            pathType: ImplementationSpecific
+            backend:
+              service:
+                name: signal-service
+                port:
+                  number: 8093
 
     - host: fat.algoframe.in
       http:
@@ -99,3 +106,10 @@ spec:
                 name: signaling-service
                 port:
                   number: 8091
+          - path: /api/docs/signal(/|$)(.*)
+            pathType: ImplementationSpecific
+            backend:
+              service:
+                name: signal-service
+                port:
+                  number: 8093

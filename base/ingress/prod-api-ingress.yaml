@@ -76,3 +76,10 @@ spec:
                 name: signaling-service
                 port:
                   number: 8091
+          - path: /signal(/|$)(.*)
+            pathType: ImplementationSpecific
+            backend:
+              service:
+                name: signal-service
+                port:
+                  number: 8093

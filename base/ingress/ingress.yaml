@@ -80,6 +80,13 @@ spec:
             name: signaling-service
             port:
               number: 8091
+      - path: /signal(/|$)(.*)
+        pathType: ImplementationSpecific
+        backend:
+          service:
+            name: signal-service
+            port:
+              number: 8093
   - host: fat.algoframe.in
     http:
       paths:
@@ -146,6 +153,13 @@ spec:
               name: signaling-service
               port:
                 number: 8091
+        - path: /signal(/|$)(.*)
+          pathType: ImplementationSpecific
+          backend:
+            service:
+              name: signal-service
+              port:
+                number: 8093
   - host: api.algoframe.in
     http:
       paths:
@@ -212,6 +226,13 @@ spec:
               name: signaling-service
               port:
                 number: 8091
+        - path: /signal(/|$)(.*)
+          pathType: ImplementationSpecific
+          backend:
+            service:
+              name: signal-service
+              port:
+                number: 8093
   - host: fatmeet.algoframe.in
     http:
       paths:
@@ -278,3 +299,10 @@ spec:
               name: signaling-service
               port:
                 number: 8091
+        - path: /signal(/|$)(.*)
+          pathType: ImplementationSpecific
+          backend:
+            service:
+              name: signal-service
+              port:
+                number: 8093
