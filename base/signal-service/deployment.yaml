@@ -35,7 +35,12 @@ spec:
               valueFrom:
                 secretKeyRef:
                   name: jwt-secret
-                  key: SPRING_JWT_SECRET
+                  key: SPRING_JWT_SECRET1
+            - name: SPRING_DATASOURCE_URL_MONGODB
+              valueFrom:
+                secretKeyRef:
+                  name: mongodb-secret
+                  key: MONGODB_URI
           envFrom:
             - secretRef:
                 name: postgres-secret
