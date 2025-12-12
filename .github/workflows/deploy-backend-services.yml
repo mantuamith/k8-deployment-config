@@ -91,7 +91,7 @@ jobs:
           if [ "${{ github.event.inputs.user-service }}" == "true" ]; then SERVICES+=("\"user-service\""); fi
           if [ "${{ github.event.inputs.notification-service }}" == "true" ]; then SERVICES+=("\"notification-service\""); fi
           if [ "${{ github.event.inputs.control-service }}" == "true" ]; then SERVICES+=("\"control-service\""); fi
-          if [ "${{ github.event.inputs.signaling-service }}" == "true" ]; then SERVICES+=("\"signaling-service\""); fi
+          if [ "${{ github.event.inputs.signaling-service }}" == "true" ]; then SERVICES+=("\"signaling-service\"" "\"signal-service\""); fi
 
           SERVICES_JOINED=$(IFS=, ; echo "${SERVICES[*]}")
           MATRIX_JSON="{\"service\":[${SERVICES_JOINED}]}"
