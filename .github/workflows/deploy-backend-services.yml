@@ -46,6 +46,11 @@ on:
         required: true
         default: 'true'
         type: boolean
+      subscription-service:
+        description: 'Deploy Subscription-service?'
+        required: true
+        default: 'true'
+        type: boolean
       runner:
         description: "Select runner"
         required: true
@@ -92,6 +97,7 @@ jobs:
           if [ "${{ github.event.inputs.notification-service }}" == "true" ]; then SERVICES+=("\"notification-service\""); fi
           if [ "${{ github.event.inputs.control-service }}" == "true" ]; then SERVICES+=("\"control-service\""); fi
           if [ "${{ github.event.inputs.signal-service }}" == "true" ]; then SERVICES+=("\"signal-service\""); fi
+          if [ "${{ github.event.inputs.subscription-service }}" == "true" ]; then SERVICES+=("\"subscription-service\""); fi
 
           SERVICES_JOINED=$(IFS=, ; echo "${SERVICES[*]}")
           MATRIX_JSON="{\"service\":[${SERVICES_JOINED}]}"
