@@ -113,3 +113,11 @@ spec:
                 name: signal-service
                 port:
                   number: 8093
+
+          - path: /api/docs/subscription(/|$)(.*)
+            pathType: ImplementationSpecific
+            backend:
+              service:
+                name: subscription-service
+                port:
+                  number: 8096
