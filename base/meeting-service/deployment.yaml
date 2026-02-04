@@ -36,6 +36,11 @@ spec:
               secretKeyRef:
                 name: jwt-secret
                 key: SPRING_JWT_SECRET
+          - name: SPRING_MEETING_BASE_URL
+            valueFrom:
+              secretKeyRef:
+                name: jwt-secret
+                key: MEETING_BASE_URL
           - name: REDIS_PASSWORD
             valueFrom:
               secretKeyRef:
