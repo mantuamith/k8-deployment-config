@@ -69,13 +69,6 @@ spec:
                 name: notification-service
                 port:
                   number: 8089
-          - path: /signaling(/|$)(.*)
-            pathType: ImplementationSpecific
-            backend:
-              service:
-                name: signaling-service
-                port:
-                  number: 8091
           - path: /signal(/|$)(.*)
             pathType: ImplementationSpecific
             backend:
@@ -83,3 +76,10 @@ spec:
                 name: signal-service
                 port:
                   number: 8093
+          - path: /api/subscription(/|$)(.*)
+            pathType: ImplementationSpecific
+            backend:
+              service:
+                name: subscription-service
+                port:
+                  number: 8096

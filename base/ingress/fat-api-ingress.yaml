@@ -79,13 +79,6 @@ spec:
                 name: control-service
                 port:
                   number: 8090
-          - path: /signaling(/|$)(.*)
-            pathType: ImplementationSpecific
-            backend:
-              service:
-                name: signaling-service
-                port:
-                  number: 8091
           - path: /signal(/|$)(.*)
             pathType: ImplementationSpecific
             backend:
@@ -94,7 +87,7 @@ spec:
                 port:
                   number: 8093
 
-          - path: /subscription(/|$)(.*)
+          - path: /api/subscription(/|$)(.*)
             pathType: ImplementationSpecific
             backend:
               service:
