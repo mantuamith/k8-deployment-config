@@ -61,6 +61,7 @@ on:
           - self-hosted-prod
           - self-hosted-fatmeet
           - prod-api-aws
+          - intranet-BE
 
 jobs:
   backend-deploy:
