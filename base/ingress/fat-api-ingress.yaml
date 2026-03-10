@@ -8,10 +8,10 @@ metadata:
     nginx.ingress.kubernetes.io/backend-protocol: "HTTP"
 spec:
   ingressClassName: nginx
-  tls:
-    - hosts:
-        - api.algoframe.local
-      secretName: algoframe-tls
+#  tls:
+#    - hosts:
+#        - api.algoframe.local
+#      secretName: algoframe-tls
   rules:
     - host: fat.algoframe.in
       http:

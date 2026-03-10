@@ -7,10 +7,10 @@ metadata:
     nginx.ingress.kubernetes.io/use-regex: "true"
 spec:
   ingressClassName: nginx
-  tls:
-    - hosts:
-        - api.algoframe.local
-      secretName: algoframe-tls
+#  tls:
+#    - hosts:
+#        - api.algoframe.local
+#      secretName: algoframe-tls
   rules:
     - host: api.algoframe.local
       http:
