@@ -130,7 +130,7 @@ spec:
                 port:
                   number: 8096
 
-          - path: /api/docs/group(/|$)(.*)
+          - path: /api/docs/groups(/|$)(.*)
             pathType: ImplementationSpecific
             backend:
               service:
