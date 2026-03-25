@@ -45,6 +45,13 @@ spec:
                 name: contact-service
                 port:
                   number: 8086
+          - path: /api/group(/|$)(.*)
+            pathType: ImplementationSpecific
+            backend:
+              service:
+                name: group-service
+                port:
+                  number: 8087
           - path: /api/meetings(/|$)(.*)
             pathType: ImplementationSpecific
             backend:
@@ -95,4 +102,3 @@ spec:
                 name: subscription-service
                 port:
                   number: 8096
-

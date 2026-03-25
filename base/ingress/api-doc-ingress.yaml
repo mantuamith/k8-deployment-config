@@ -129,3 +129,11 @@ spec:
                 name: subscription-service
                 port:
                   number: 8096
+
+          - path: /api/docs/group(/|$)(.*)
+            pathType: ImplementationSpecific
+            backend:
+              service:
+                name: group-service
+                port:
+                  number: 8087
