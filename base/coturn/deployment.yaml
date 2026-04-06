@@ -33,18 +33,10 @@ spec:
                   --realm=fat.algoframe.in \
                   --static-auth-secret=${TURN_SECRET} \
                   --external-ip=${EXTERNAL_IP}
+
+          envFrom:
+            - secretRef:
+                name: turn-secret
           env:
-            - name: TURN_USERNAME
-              valueFrom:
-                secretKeyRef:
-                  name: turn-secret
-                  key: TURN_USERNAME
-            - name: TURN_PASSWORD
-              valueFrom:
-                secretKeyRef:
-                  name: turn-secret
-                  key: TURN_PASSWORD
             - name: EXTERNAL_IP
-              valueFrom:
-                fieldRef:
-                  fieldPath: status.hostIP
+              value: 182.75.18.154
