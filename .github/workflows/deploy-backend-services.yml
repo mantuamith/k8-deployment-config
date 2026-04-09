@@ -56,6 +56,11 @@ on:
         required: true
         default: 'true'
         type: boolean
+      xmpp-chat-service:
+        description: 'Deploy Xmpp-chat-service?'
+        required: true
+        default: 'true'
+        type: boolean
       runner:
         description: "Select runner"
         required: true
@@ -105,6 +110,7 @@ jobs:
           if [ "${{ github.event.inputs.signal-service }}" == "true" ]; then SERVICES+=("\"signal-service\""); fi
           if [ "${{ github.event.inputs.subscription-service }}" == "true" ]; then SERVICES+=("\"subscription-service\""); fi
           if [ "${{ github.event.inputs.group-service }}" == "true" ]; then SERVICES+=("\"group-service\""); fi
+          if [ "${{ github.event.inputs.xmpp-chat-service }}" == "true" ]; then SERVICES+=("\"xmpp-chat-service\""); fi
 
           SERVICES_JOINED=$(IFS=, ; echo "${SERVICES[*]}")
           MATRIX_JSON="{\"service\":[${SERVICES_JOINED}]}"
