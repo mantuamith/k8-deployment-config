@@ -1,10 +1,13 @@
 resources:
-  - app-links-ingress.yaml
-#  - app-ingress.yaml
-#  - swagger-ingress.yaml
-#  - fat-api-ingress.yaml
-#  - api-doc-ingress.yaml
-  - prod-api-ingress.yaml
+ # FAT
+  - fat-app-links-ingress.yaml
+  - app-ingress.yaml
+  - swagger-ingress.yaml
+  - fat-api-ingress.yaml
+  - api-doc-ingress.yaml
+#   Production
+#  - app-links-ingress.yaml
+#  - prod-api-ingress.yaml
 #  - ingress.yaml
 #  - meet-ingress.yaml
 
