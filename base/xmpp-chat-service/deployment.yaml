@@ -53,6 +53,18 @@ spec:
             secretKeyRef:
               name: redis-secret
               key: REDIS_PASSWORD
+        - name: SPRING_DATASOURCE_URL
+          value: jdbc:postgresql://postgres:5432/$(POSTGRES_DB)
+        - name: SPRING_DATASOURCE_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: postgres-secret
+              key: POSTGRES_USER
+        - name: SPRING_DATASOURCE_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: postgres-secret
+              key: POSTGRES_PASSWORD
         envFrom:
           - secretRef:
               name: common-secret
