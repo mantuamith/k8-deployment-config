@@ -23,6 +23,7 @@ on:
           - mongodb
           - coturn
           - swagger
+          - app-links
         default: all
       runner:
         description: "Select runner"

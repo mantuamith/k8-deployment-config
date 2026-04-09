@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app-links
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: app-links
+  template:
+    metadata:
+      labels:
+        app: app-links
+    spec:
+      containers:
+        - name: busybox-server
+          image: busybox:1.36.1
+          command: [ "sh", "-c", "cp /config/* /usr/share/.well-known/ && httpd -f -p 8080 -h /usr/share" ]
+          volumeMounts:
+              - name: well-known-volume
+                mountPath: /config
+      volumes:
+        - name: well-known-volume
+          configMap:
+            name: well-known-files
+

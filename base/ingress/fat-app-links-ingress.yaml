@@ -2,51 +2,16 @@ apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: app-links-ingress
-  annotations:
-    nginx.ingress.kubernetes.io/configuration-snippet: |
-      # Serve Android assetlinks.json
-      location /.well-known/assetlinks.json {
-          default_type application/json;
-          return 200 '[{
-            "relation": ["delegate_permission/common.handle_all_urls"],
-            "target": {
-              "namespace": "android_app",
-              "package_name": "in.algoframe.algomeet",
-              "sha256_cert_fingerprints":
-                [
-                  "C4:2D:AF:EA:F6:18:F7:33:CF:BF:5C:69:B5:1F:94:8B:94:B6:BC:C9:08:A0:4D:09:FF:EA:F0:74:84:03:AD:DD",
-                  "E2:BF:34:4D:B2:2A:4A:52:7A:B7:4C:4D:87:21:26:CF:74:0B:A5:AA:95:BB:0D:40:F2:6D:51:2A:DF:3E:44:8B",
-                  "F1:C9:69:27:3E:F6:1D:BA:D3:EE:27:3F:3E:1E:DB:E8:F5:86:C5:CE:3C:FF:E0:CB:00:31:BE:E5:18:51:93:50"
-                ]
-            }
-          }]';
-      }
-
-      # Serve iOS apple-app-site-association
-      location /.well-known/apple-app-site-association {
-          default_type application/json;
-          return 200 '{
-            "applinks": {
-              "apps": [],
-              "details": [
-                {
-                  "appID": "HY6KJCKU38.in.algoframe.algomeet",
-                  "paths": ["*"]
-                }
-              ]
-            }
-          }';
-      }
 spec:
   ingressClassName: nginx
   rules:
     - host: fat.algoframe.in
       http:
         paths:
-          - path: /
+          - path: /.well-known/
             pathType: Prefix
             backend:
               service:
-                name: dummy
+                name: app-links
                 port:
                   number: 80
