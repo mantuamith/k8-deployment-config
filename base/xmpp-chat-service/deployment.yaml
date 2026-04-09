@@ -1,0 +1,62 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: xmpp-chat-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: xmpp-chat-service
+  template:
+    metadata:
+      labels:
+        app: xmpp-chat-service
+    spec:
+      containers:
+      - name: xmpp-chat-service
+        image: ghcr.io/algoframe-private-limited/xmpp-chat-service:latest
+        imagePullPolicy: Always
+        ports:
+          - name: http-mgmt
+            containerPort: 8097
+          - name: xmpp-netty
+            containerPort: 8098
+        livenessProbe:
+          httpGet:
+            path: /actuator/health/liveness
+            port: 8097
+          initialDelaySeconds: 20
+          periodSeconds: 15
+          timeoutSeconds: 5
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: /actuator/health/readiness
+            port: 8097
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          timeoutSeconds: 5
+          failureThreshold: 3
+        env:
+        - name: SPRING_DATASOURCE_URL_MONGODB
+          valueFrom:
+            secretKeyRef:
+              name: mongodb-secret
+              key: MONGODB_URI
+        - name: SPRING_JWT_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: jwt-secret
+              key: SPRING_JWT_SECRET
+        - name: REDIS_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: redis-secret
+              key: REDIS_PASSWORD
+        envFrom:
+          - secretRef:
+              name: common-secret
+          - secretRef:
+              name: postgres-secret
+      imagePullSecrets:
+        - name: ghcr-secret

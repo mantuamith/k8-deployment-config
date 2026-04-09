@@ -91,3 +91,18 @@ spec:
                 name: group-service
                 port:
                   number: 8087
+          - path: /api/chat(/|$)(.*)
+            pathType: ImplementationSpecific
+            backend:
+              service:
+                name: xmpp-chat-service
+                port:
+                  number: 8097
+
+          - path: /ws(/|$)(.*)
+            pathType: ImplementationSpecific
+            backend:
+              service:
+                name: xmpp-chat-service
+                port:
+                  number: 8098

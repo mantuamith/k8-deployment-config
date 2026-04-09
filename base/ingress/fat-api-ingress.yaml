@@ -102,3 +102,19 @@ spec:
                 name: subscription-service
                 port:
                   number: 8096
+
+          - path: /api/chat(/|$)(.*)
+            pathType: ImplementationSpecific
+            backend:
+              service:
+                name: xmpp-chat-service
+                port:
+                  number: 8097
+
+          - path: /ws(/|$)(.*)
+            pathType: ImplementationSpecific
+            backend:
+              service:
+                name: xmpp-chat-service
+                port:
+                  number: 8098
