@@ -15,7 +15,7 @@ spec:
       containers:
         - name: busybox-server
           image: busybox:1.36.1
-          command: [ "sh", "-c", "cp /config/* /usr/share/.well-known/ && httpd -f -p 8080 -h /usr/share" ]
+          command: [ "sh", "-c", "mkdir -p /usr/share/.well-known && cp /config/* /usr/share/.well-known/ && httpd -f -p 8080 -h /usr/share" ]
           volumeMounts:
               - name: well-known-volume
                 mountPath: /config
