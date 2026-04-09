@@ -7,5 +7,5 @@ spec:
   selector:
     app: well-known
   ports:
-    - port: 80
+    - port: 8077
       targetPort: 8080
