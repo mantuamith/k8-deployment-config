@@ -8,59 +8,8 @@ metadata:
     nginx.ingress.kubernetes.io/use-forwarded-headers: "true"
 spec:
   ingressClassName: nginx
-#  tls:
-#    - hosts:
-#        - api.algoframe.local
-#      secretName: algoframe-tls
   rules:
-    - host: api.algoframe.local
-      http:
-        paths:
-          - path: /api/docs/auth(/|$)(.*)
-            pathType: ImplementationSpecific
-            backend:
-              service:
-                name: auth-service
-                port:
-                  number: 8081
-
-          - path: /api/docs/messages(/|$)(.*)
-            pathType: ImplementationSpecific
-            backend:
-              service:
-                name: chat-service
-                port:
-                  number: 8084
-          - path: /api/docs/contacts(/|$)(.*)
-            pathType: ImplementationSpecific
-            backend:
-              service:
-                name: contact-service
-                port:
-                  number: 8086
-          - path: /api/docs/meetings(/|$)(.*)
-            pathType: ImplementationSpecific
-            backend:
-              service:
-                name: meeting-service
-                port:
-                  number: 8085
-          - path: /api/docs/notifications(/|$)(.*)
-            pathType: ImplementationSpecific
-            backend:
-              service:
-                name: notification-service
-                port:
-                  number: 8089
-          - path: /api/docs/signal(/|$)(.*)
-            pathType: ImplementationSpecific
-            backend:
-              service:
-                name: signal-service
-                port:
-                  number: 8093
-
-    - host: fat.algoframe.in
+    - host: fat-api.algoframe.in
       http:
         paths:
           - path: /api/docs/auth(/|$)(.*)
@@ -107,13 +56,6 @@ spec:
                 port:
                   number: 8090
 
-          - path: /api/docs/signaling(/|$)(.*)
-            pathType: ImplementationSpecific
-            backend:
-              service:
-                name: signaling-service
-                port:
-                  number: 8091
           - path: /api/docs/signal(/|$)(.*)
             pathType: ImplementationSpecific
             backend:

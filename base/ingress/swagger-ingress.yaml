@@ -8,23 +8,8 @@ metadata:
     nginx.ingress.kubernetes.io/use-forwarded-headers: "true"
 spec:
   ingressClassName: nginx
-#  tls:
-#    - hosts:
-#        - api.algoframe.local
-#      secretName: algoframe-tls
   rules:
-    - host: api.algoframe.local
-      http:
-        paths:
-          - path: /docs(/|$)(.*)
-            pathType: ImplementationSpecific
-            backend:
-              service:
-                name: swagger-ui
-                port:
-                  number: 8078
-
-    - host: fat.algoframe.in
+    - host: fat-api.algoframe.in
       http:
         paths:
           - path: /docs(/|$)(.*)

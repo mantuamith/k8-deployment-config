@@ -9,12 +9,8 @@ metadata:
     nginx.ingress.kubernetes.io/use-forwarded-headers: "true"
 spec:
   ingressClassName: nginx
-#  tls:
-#    - hosts:
-#        - api.algoframe.local
-#      secretName: algoframe-tls
   rules:
-    - host: fat.algoframe.in
+    - host: fat-api.algoframe.in
       http:
         paths:
           - path: /auth(/|$)(.*)

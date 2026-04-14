@@ -9,32 +9,8 @@ metadata:
     nginx.ingress.kubernetes.io/use-forwarded-headers: "true"
 spec:
   ingressClassName: nginx
-#  tls:
-#  - hosts:
-#    - api.algoframe.local
-#    secretName: algoframe-tls
   rules:
-    - host: fatapp.algoframe.in
-      http:
-        paths:
-          - path: /
-            pathType: Prefix
-            backend:
-              service:
-                name: web-app
-                port:
-                  number: 3000
-    - host: app.algoframe.in
-      http:
-        paths:
-          - path: /
-            pathType: Prefix
-            backend:
-              service:
-                name: web-app
-                port:
-                  number: 3000
-    - host: app.algoframe.local
+    - host: fat-app.algoframe.in
       http:
         paths:
           - path: /
