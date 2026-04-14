@@ -20,7 +20,7 @@ on:
 jobs:
   webapp-deploy:
     name: Deploy Web App (${{ github.event.inputs.environment }})
-    runs-on: ${{ github.event.inputs.environment == 'PROD' && 'self-hosted-prod' || 'self-hosted-fat' }}
+    runs-on: ${{ github.event.inputs.environment == 'PROD' && 'prod-api-aws' || 'self-hosted-fat' }}
     environment: ${{ github.event.inputs.environment }}
 
     steps:

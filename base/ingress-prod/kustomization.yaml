@@ -1,0 +1,6 @@
+resources:
+  - api-ingress.yaml
+  - app-ingress.yaml
+  - app-links-ingress.yaml
+
+

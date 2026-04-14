@@ -1,0 +1,27 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: app-links-ingress
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: chat.algoframe.in
+      http:
+        paths:
+          - path: /.well-known/
+            pathType: Prefix
+            backend:
+              service:
+                name: app-links
+                port:
+                  number: 8077
+    - host: chat.algomeet.app
+      http:
+        paths:
+          - path: /.well-known/
+            pathType: Prefix
+            backend:
+              service:
+                name: app-links
+                port:
+                  number: 8077
