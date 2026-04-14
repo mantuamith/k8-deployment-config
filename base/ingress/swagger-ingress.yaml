@@ -9,7 +9,7 @@ metadata:
 spec:
   ingressClassName: nginx
   rules:
-    - host: fat-api.algoframe.in
+    - host: fat-api.algomeet.app
       http:
         paths:
           - path: /docs(/|$)(.*)

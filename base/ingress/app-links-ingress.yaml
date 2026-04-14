@@ -5,7 +5,7 @@ metadata:
 spec:
   ingressClassName: nginx
   rules:
-    - host: fat-chat.algoframe.in
+    - host: fat-chat.algomeet.app
       http:
         paths:
           - path: /.well-known/
