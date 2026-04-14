@@ -41,7 +41,7 @@ jobs:
       - name: Apply Ingress
         run: |
           set -e
-          if [ "${{ github.event.inputs.environment }}" = "prod" ]; then
+          if [ "${{ github.event.inputs.environment }}" = "PROD" ]; then
             kubectl apply -k base/ingress-prod
           else
             kubectl apply -k base/ingress
