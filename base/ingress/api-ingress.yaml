@@ -8,7 +8,7 @@ metadata:
     nginx.ingress.kubernetes.io/backend-protocol: "HTTP"
     nginx.ingress.kubernetes.io/use-forwarded-headers: "true"
     nginx.ingress.kubernetes.io/enable-cors: "true"
-    nginx.ingress.kubernetes.io/cors-allow-origin: "https://(fat-app|fat-api|fat-meet)\.algomeet\.app"
+    nginx.ingress.kubernetes.io/cors-allow-origin: "https://(fat-app|fat-api|fat-meet)\\.algomeet\\.app"
 spec:
   ingressClassName: nginx
   rules:
