@@ -25,3 +25,25 @@ spec:
                 name: app-links
                 port:
                   number: 8077
+    - host: meet.algomeet.app
+      http:
+        paths:
+          - path: /.well-known/
+            pathType: Prefix
+            backend:
+              service:
+                name: app-links
+                port:
+                  number: 8077
+
+
+    - host: meet.algoframe.in
+      http:
+        paths:
+          - path: /.well-known/
+            pathType: Prefix
+            backend:
+              service:
+                name: app-links
+                port:
+                  number: 8077
