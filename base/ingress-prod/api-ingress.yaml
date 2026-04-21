@@ -91,13 +91,13 @@ spec:
                 name: group-service
                 port:
                   number: 8087
-          - path: /api/chat(/|$)(.*)
-            pathType: ImplementationSpecific
-            backend:
-              service:
-                name: xmpp-chat-service
-                port:
-                  number: 8097
+#          - path: /api/chat(/|$)(.*)
+#            pathType: ImplementationSpecific
+#            backend:
+#              service:
+#                name: xmpp-chat-service
+#                port:
+#                  number: 8097
 
           - path: /ws(/|$)(.*)
             pathType: ImplementationSpecific
@@ -172,13 +172,13 @@ spec:
                 name: signal-service
                 port:
                   number: 8093
-          - path: /api/subscription(/|$)(.*)
-            pathType: ImplementationSpecific
-            backend:
-              service:
-                name: subscription-service
-                port:
-                  number: 8096
+#          - path: /api/subscription(/|$)(.*)
+#            pathType: ImplementationSpecific
+#            backend:
+#              service:
+#                name: subscription-service
+#                port:
+#                  number: 8096
 
           - path: /api/groups(/|$)(.*)
             pathType: ImplementationSpecific
@@ -187,13 +187,13 @@ spec:
                 name: group-service
                 port:
                   number: 8087
-          - path: /api/chat(/|$)(.*)
-            pathType: ImplementationSpecific
-            backend:
-              service:
-                name: xmpp-chat-service
-                port:
-                  number: 8097
+#          - path: /api/chat(/|$)(.*)
+#            pathType: ImplementationSpecific
+#            backend:
+#              service:
+#                name: xmpp-chat-service
+#                port:
+#                  number: 8097
 
           - path: /ws(/|$)(.*)
             pathType: ImplementationSpecific
