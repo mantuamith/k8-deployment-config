@@ -13,14 +13,12 @@ spec:
         app: app-links
     spec:
       containers:
-        - name: busybox-server
-          image: busybox:1.36.1
-          command: [ "sh", "-c", "mkdir -p /usr/share/.well-known && cp /config/* /usr/share/.well-known/ && httpd -f -p 8080 -h /usr/share" ]
+        - name: nginx
+          image: nginx:alpine
           volumeMounts:
-              - name: well-known-volume
-                mountPath: /config
+            - name: well-known-volume
+              mountPath: /usr/share/nginx/html/.well-known
       volumes:
         - name: well-known-volume
           configMap:
             name: well-known-files
-
