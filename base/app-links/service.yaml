@@ -8,4 +8,4 @@ spec:
     app: app-links
   ports:
     - port: 8077
-      targetPort: 8080
+      targetPort: 80
