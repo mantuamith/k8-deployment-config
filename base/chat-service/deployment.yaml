@@ -34,9 +34,10 @@ spec:
             secretKeyRef:
               name: redis-secret
               key: REDIS_PASSWORD
+        - name: MEDIA_SERVICE_URL
+          value: http://media-service:8095
         envFrom:
           - secretRef:
               name: common-secret
       imagePullSecrets:
         - name: ghcr-secret
-
