@@ -53,5 +53,12 @@ spec:
         envFrom:
         - secretRef:
             name: postgres-secret
+        volumeMounts:
+        - name: media-storage
+          mountPath: /data/media/
+      volumes:
+      - name: media-storage
+        persistentVolumeClaim:
+          claimName: media-service-pvc
       imagePullSecrets:
         - name: ghcr-secret
