@@ -61,6 +61,11 @@ on:
         required: true
         default: 'true'
         type: boolean
+      media-service:
+        description: 'Deploy media-service?'
+        required: true
+        default: 'true'
+        type: boolean
       runner:
         description: "Select runner"
         required: true
@@ -111,6 +116,7 @@ jobs:
           if [ "${{ github.event.inputs.subscription-service }}" == "true" ]; then SERVICES+=("\"subscription-service\""); fi
           if [ "${{ github.event.inputs.group-service }}" == "true" ]; then SERVICES+=("\"group-service\""); fi
           if [ "${{ github.event.inputs.xmpp-chat-service }}" == "true" ]; then SERVICES+=("\"xmpp-chat-service\""); fi
+          if [ "${{ github.event.inputs.media-service }}" == "true" ]; then SERVICES+=("\"media-service\""); fi
 
           SERVICES_JOINED=$(IFS=, ; echo "${SERVICES[*]}")
           MATRIX_JSON="{\"service\":[${SERVICES_JOINED}]}"
@@ -147,3 +153,4 @@ jobs:
 
           # Wait for rollout to succeed
           kubectl rollout status deployment/$SVC -n default --timeout=120s
+
