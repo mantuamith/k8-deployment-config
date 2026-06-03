@@ -87,3 +87,11 @@ spec:
                 name: xmpp-chat-service
                 port:
                   number: 8097
+
+          - path: /api/docs/media(/|$)(.*)
+            pathType: ImplementationSpecific
+            backend:
+              service:
+                name: media-service
+                port:
+                  number: 8095

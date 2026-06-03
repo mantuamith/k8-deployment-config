@@ -32,6 +32,7 @@ spec:
                   {"url": "/api/docs/control", "name": "Control Service"},
                   {"url": "/api/docs/groups", "name": "Group Service"},
                   {"url": "/api/docs/chat", "name": "Xmpp Chat Service"},
+                  {"url": "/api/docs/media", "name": "Media Service"},
                 ]
             - name: SWAGGER_BASE_PATH
               value: "/docs"
