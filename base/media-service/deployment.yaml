@@ -51,7 +51,10 @@ spec:
         - name: STORAGE_LOCAL_DIR
           value: /data/media/
         - name: MEDIA_BASE_URL
-          value: https://api.algomeet.app
+          valueFrom:
+            configMapKeyRef:
+              name: app-config
+              key: MEDIA_BASE_URL
         envFrom:
         - secretRef:
             name: postgres-secret

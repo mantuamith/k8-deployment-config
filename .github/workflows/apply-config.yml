@@ -1,0 +1,37 @@
+# .gitHub/workflows/apply-k8-secrets.yml
+
+name: Apply K8 Config Map Secrets
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Target environment"
+        required: true
+        default: "FAT"
+        type: choice
+        options:
+          - FAT
+          - PROD
+      runner:
+        description: "Select runner"
+        required: true
+        default: "self-hosted-fat"
+        type: choice
+        options:
+          - self-hosted-fat
+          - prod-api-aws
+jobs:
+  apply-secrets:
+    name: Applying Config map to Kubernetes (${{ github.event.inputs.environment == 'PROD' && 'PROD' || 'FAT' }})
+    runs-on: ${{ github.event.inputs.runner }}
+    environment: ${{ github.event.inputs.environment }}
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Create or update ConfigMap
+        run: |
+          kubectl create configmap app-config \
+            --from-literal=MEDIA_BASE_URL="${{ vars.MEDIA_BASE_URL }}" \
+            --dry-run=client -o yaml | kubectl apply -f -
