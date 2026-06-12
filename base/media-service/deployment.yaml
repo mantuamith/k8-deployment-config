@@ -51,7 +51,7 @@ spec:
         - name: STORAGE_LOCAL_DIR
           value: /data/media/
         - name: MEDIA_BASE_URL
-          value: https://fat-api.algomeet.app
+          value: https://api.algomeet.app
         envFrom:
         - secretRef:
             name: postgres-secret
