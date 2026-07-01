@@ -1,0 +1,6 @@
+{{- include "common.service" (dict
+    "name" "mongodb"
+    "port" .Values.service.port
+    "targetPort" .Values.service.targetPort
+    "type" .Values.service.type
+) | nindent 0 }}

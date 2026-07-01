@@ -1,0 +1,6 @@
+{{- include "common.service" (dict
+    "name" "auth-service"
+    "version" .Chart.AppVersion
+    "containerPort" .Values.containerPort
+    "service" .Values.service
+) | nindent 0 }}

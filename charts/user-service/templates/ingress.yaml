@@ -1,0 +1,8 @@
+{{- include "common.ingress" (dict
+    "name" (printf "%s-ingress" $.Chart.Name)
+    "host" .Values.ingress.host
+    "path" .Values.ingress.path
+    "service" $.Chart.Name
+    "port" .Values.ingress.port
+    "tlsSecret" .Values.ingress.tlsSecret
+) | nindent 0 }}

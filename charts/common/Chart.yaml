@@ -1,0 +1,6 @@
+apiVersion: v2
+name: common
+description: A Reusable Templates for Services
+type: library
+version: 0.1.0
+appVersion: "1.0.0"

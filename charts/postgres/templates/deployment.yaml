@@ -1,0 +1,10 @@
+{{- include "common.deployment" (dict
+    "name" "postgres"
+    "version" .Chart.AppVersion
+    "replicaCount" .Values.replicaCount
+    "image" .Values.image
+    "containerPort" .Values.containerPort
+    "secrets" .Values.secrets
+    "pvc" .Values.pvc
+    "imagePullSecret" .Values.imagePullSecret
+) | nindent 0 }}

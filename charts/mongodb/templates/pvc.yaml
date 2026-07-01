@@ -1,0 +1,5 @@
+{{- include "common.pvc" (dict
+    "name" .Values.pvc.name
+    "accessModes" .Values.pvc.accessModes
+    "storage" .Values.pvc.storage
+) | nindent 0 }}

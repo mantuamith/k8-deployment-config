@@ -1,0 +1,11 @@
+{{- include "common.deployment" (dict
+    "name" "mongodb"
+    "replicas" .Values.replicaCount
+    "image" (printf "%s:%s" .Values.image.repository .Values.image.tag)
+    "ports" .Values.ports
+    "env" .Values.env
+    "pvc" (dict
+      "name" .Values.pvc.name
+      "mountPath" .Values.pvc.mountPath
+    )
+) | nindent 0 }}

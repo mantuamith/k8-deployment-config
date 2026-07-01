@@ -1,0 +1,5 @@
+{{- include "common.service" (dict
+    "name" "postgres"
+    "service" .Values.service
+    "containerPort" .Values.containerPort
+) | nindent 0 }}

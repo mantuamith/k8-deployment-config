@@ -1,0 +1,5 @@
+{{- include "common.pvc" (dict
+    "name" "postgres-pvc"
+    "accessModes" (list "ReadWriteOnce")
+    "storage" "1Gi"
+) | nindent 0 }}

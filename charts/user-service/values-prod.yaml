@@ -1,0 +1,5 @@
+ingress:
+  host: api.algoframe.in
+  path: /user
+  service: user-service
+  port: 8082

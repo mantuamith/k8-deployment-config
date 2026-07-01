@@ -1,0 +1,9 @@
+{{- include "common.deployment" (dict
+    "name" "auth-service"
+    "version" .Chart.AppVersion
+    "replicaCount" .Values.replicaCount
+    "image" .Values.image
+    "containerPort" .Values.containerPort
+    "secrets" .Values.secrets
+    "imagePullSecret" .Values.imagePullSecret
+) | nindent 0 }}

@@ -1,0 +1,3 @@
+pvc:
+  enabled: false
+  existingClaim: mongodb-pvc

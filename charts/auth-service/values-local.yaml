@@ -1,0 +1,6 @@
+ingress:
+  host: api.algoframe.local
+  path: /auth
+  service: auth-service
+  port: 8081
+  tlsSecret: algoframe-tls

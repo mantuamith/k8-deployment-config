@@ -1,0 +1,28 @@
+replicaCount: 1
+
+image:
+  repository: mongo
+  tag: "6"
+
+ports:
+  - 27017
+
+env:
+  MONGO_INITDB_ROOT_USERNAME:
+    secretName: mongodb-secret
+    key: MONGO_INITDB_ROOT_USERNAME
+  MONGO_INITDB_ROOT_PASSWORD:
+    secretName: mongodb-secret
+    key: MONGO_INITDB_ROOT_PASSWORD
+
+pvc:
+  name: mongodb-pvc
+  storage: 1Gi
+  accessModes:
+    - ReadWriteOnce
+  mountPath: /data/db
+
+service:
+  type: ClusterIP
+  port: 27017
+  targetPort: 27017

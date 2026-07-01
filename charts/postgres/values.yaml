@@ -1,0 +1,24 @@
+replicaCount: 1
+
+image:
+  repository: postgres
+  tag: "14"
+  pullPolicy: IfNotPresent
+
+containerPort: 5432
+
+secrets:
+  - postgres-secret
+
+pvc:
+  name: postgres-data
+  claimName: postgres-pvc
+  mountPath: /var/lib/postgresql/data
+  storage: 1Gi
+
+service:
+  type: ClusterIP
+  port: 5432
+
+ingress:
+  enabled: false   # usually not needed for DB

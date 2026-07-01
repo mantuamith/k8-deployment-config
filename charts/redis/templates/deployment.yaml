@@ -1,0 +1,15 @@
+{{- include "common.deployment" (dict
+    "name" "redis"
+    "replicas" .Values.replicaCount
+    "image" (printf "%s:%s" .Values.image.repository .Values.image.tag)
+    "command" .Values.command
+    "ports" .Values.ports
+    "env" .Values.env
+    "resources" .Values.resources
+    "livenessProbe" .Values.livenessProbe
+    "readinessProbe" .Values.readinessProbe
+    "pvc" (dict
+      "name" .Values.pvc.name
+      "mountPath" .Values.pvc.mountPath
+    )
+) | nindent 0 }}

@@ -1,0 +1,5 @@
+resources:
+  - jenkins-01-serviceAccount.yaml
+  - jenkins-02-volume.yaml
+  - jenkins-03-deployment.yaml
+  - jenkins-04-service.yaml
