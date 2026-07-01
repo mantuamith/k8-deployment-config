@@ -59,6 +59,11 @@ spec:
           value: /etc/ssl/certs/public-key.pem
         - name: ALGOMEET_JWT_FEATURE_FILE_UPLOAD
           value: "true"
+        - name: PRESIGNED_URL_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: presigned-secret
+              key: PRESIGNED_URL_SECRET
         envFrom:
         - secretRef:
             name: postgres-secret
@@ -74,6 +79,6 @@ spec:
           claimName: media-service-pvc
       - name: prosody-public-key
         secret:
-          secretName: media-jwt-public-key-secret
+          secretName: prosody-public-key
       imagePullSecrets:
         - name: ghcr-secret
